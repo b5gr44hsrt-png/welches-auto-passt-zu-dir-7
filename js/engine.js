@@ -187,55 +187,8 @@ class PreferenceEngine {
 // Singleton
 const engine = new PreferenceEngine();
 
-// ─── Wikipedia Image Cache & Loader ──────────────────────────────────────────
-const imgCache = {};
+// Car-only renderer: avoids external page images that may be logos or buildings.
 const fallbackImgCache = {};
-const WIKI_API_URL = 'https://en.wikipedia.org/w/api.php';
-const IMAGE_FETCH_TIMEOUT_MS = 3500;
-
-function getWikiThumbnail(data) {
-  const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
-  const page = pages.find(item => item.thumbnail && item.thumbnail.source);
-  return page ? normalizeImageUrl(page.thumbnail.source) : null;
-}
-
-function normalizeImageUrl(url) {
-  if (!url) return null;
-  if (url.startsWith('//')) return `https:${url}`;
-  return url.replace(/^http:/, 'https:');
-}
-
-function buildWikiSearchUrl(term) {
-  const params = new URLSearchParams({
-    action: 'query',
-    format: 'json',
-    origin: '*',
-    generator: 'search',
-    gsrsearch: term,
-    gsrlimit: '3',
-    prop: 'pageimages',
-    piprop: 'thumbnail',
-    pithumbsize: '900',
-  });
-
-  return `${WIKI_API_URL}?${params.toString()}`;
-}
-
-async function fetchJsonWithTimeout(url, timeoutMs = IMAGE_FETCH_TIMEOUT_MS) {
-  if (typeof AbortController === 'undefined') {
-    return fetch(url);
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    return await fetch(url, { signal: controller.signal });
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
 function escapeSvgText(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     '&': '&amp;',
@@ -309,32 +262,7 @@ function getCarFallbackImageUrl(car) {
 }
 
 async function getCarImageUrl(car) {
-  if (imgCache[car.id] !== undefined) return imgCache[car.id];
-
-  const searchTerms = [
-    car.wikiSearch,
-    `${car.brand} ${car.model} ${car.year}`,
-    `${car.brand} ${car.model} car`,
-  ].filter(Boolean);
-
-  for (const term of searchTerms) {
-    try {
-      const res = await fetchJsonWithTimeout(buildWikiSearchUrl(term));
-      if (!res.ok) continue;
-      const data = await res.json();
-      const imgUrl = getWikiThumbnail(data);
-      if (imgUrl) {
-        imgCache[car.id] = imgUrl;
-        return imgUrl;
-      }
-    } catch (e) {
-      // Try the next search term, then fall back to a local generated image.
-    }
-  }
-
-  const fallbackUrl = getCarFallbackImageUrl(car);
-  imgCache[car.id] = fallbackUrl;
-  return fallbackUrl;
+  return getCarFallbackImageUrl(car);
 }
 
 // ─── Formatting Helpers ───────────────────────────────────────────────────────

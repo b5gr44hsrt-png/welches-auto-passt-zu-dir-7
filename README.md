@@ -6,12 +6,12 @@ Ein „Tinder für Autos": Vergleiche zwei Autos, wähle deinen Favoriten, und d
 
 - **40 Autos** mit präzisen Spezifikationen
 - **ELO-Algorithmus** lernt deine Vorlieben nach jedem Vergleich
-- **Wikipedia-Bilder** werden automatisch für jedes Auto geladen
+- **Lokale Wagen-Grafiken** werden aus den Fahrzeugdaten generiert
 - **Intelligente Empfehlungen** basierend auf Kategorie, PS und Preis
 - **Filter** nach Karosserieform, Leistung und Preis
 - **Tastatursteuerung**: ← → Pfeiltasten zum Wählen
 - **Responsive Design** für Desktop und Mobile
-- **Offline-fähig** (außer Bilder)
+- **Offline-fähig** inklusive Wagenbilder
 - **localStorage** speichert Präferenzen dauerhaft
 
 ## Seiten
@@ -57,7 +57,7 @@ Der ELO-Algorithmus berechnet nach jedem Vergleich:
 
 - Reines **Vanilla JS** – keine Frameworks
 - **CSS Custom Properties** für das Design-System
-- **Wikipedia API** für Autofotos
+- **Lokaler SVG-Renderer** für stabile Wagenbilder ohne falsche Logos, Menschen oder Gebäude
 - **localStorage** für persistente Datenspeicherung
 - **Google Fonts** (Inter)
 
