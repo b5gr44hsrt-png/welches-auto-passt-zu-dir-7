@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "routes": [
+    { "src": "/compare", "dest": "/compare.html" },
+    { "src": "/profile", "dest": "/profile.html" }
+  ]
+}
