@@ -189,24 +189,121 @@ const engine = new PreferenceEngine();
 
 // ─── Wikipedia Image Cache & Loader ──────────────────────────────────────────
 const imgCache = {};
+const WIKI_API_URL = 'https://en.wikipedia.org/w/api.php';
+
+function getWikiThumbnail(data) {
+  const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
+  const page = pages.find(item => item.thumbnail && item.thumbnail.source);
+  return page ? page.thumbnail.source : null;
+}
+
+function buildWikiSearchUrl(term) {
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    origin: '*',
+    generator: 'search',
+    gsrsearch: term,
+    gsrlimit: '3',
+    prop: 'pageimages',
+    piprop: 'thumbnail',
+    pithumbsize: '900',
+  });
+
+  return `${WIKI_API_URL}?${params.toString()}`;
+}
+
+function escapeSvgText(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[char]));
+}
+
+function getFallbackPalette(car) {
+  const palettes = [
+    ['#0A0A0A', '#3A3A3A', '#F5F5F5'],
+    ['#111827', '#2563EB', '#EFF6FF'],
+    ['#1F2937', '#16A34A', '#F0FDF4'],
+    ['#18181B', '#DC2626', '#FEF2F2'],
+    ['#27272A', '#D97706', '#FFF7ED'],
+    ['#172554', '#0891B2', '#ECFEFF'],
+  ];
+  const hash = car.id.split('').reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  return palettes[hash % palettes.length];
+}
+
+function createCarFallbackImage(car) {
+  const [dark, accent, light] = getFallbackPalette(car);
+  const brand = escapeSvgText(car.brand);
+  const model = escapeSvgText(car.model);
+  const category = escapeSvgText(getPrimaryCategory(car));
+  const hp = escapeSvgText(formatHP(car.hp));
+
+  const svg = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="${dark}"/>
+          <stop offset="1" stop-color="${accent}"/>
+        </linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="${light}" stop-opacity=".1"/>
+          <stop offset=".5" stop-color="${light}" stop-opacity=".45"/>
+          <stop offset="1" stop-color="${light}" stop-opacity=".1"/>
+        </linearGradient>
+      </defs>
+      <rect width="900" height="560" fill="url(#bg)"/>
+      <circle cx="730" cy="80" r="180" fill="${light}" opacity=".08"/>
+      <circle cx="120" cy="470" r="210" fill="${light}" opacity=".07"/>
+      <path d="M135 375 C220 300 270 263 365 250 L535 250 C618 254 681 299 760 374 Z" fill="${light}" opacity=".92"/>
+      <path d="M291 254 C326 199 377 174 455 174 C532 174 590 199 632 254 Z" fill="${light}" opacity=".72"/>
+      <path d="M330 257 C357 218 394 202 454 202 L500 202 C540 204 574 222 603 257 Z" fill="${dark}" opacity=".68"/>
+      <circle cx="294" cy="378" r="54" fill="${dark}"/>
+      <circle cx="294" cy="378" r="24" fill="${light}" opacity=".88"/>
+      <circle cx="646" cy="378" r="54" fill="${dark}"/>
+      <circle cx="646" cy="378" r="24" fill="${light}" opacity=".88"/>
+      <rect x="150" y="430" width="600" height="14" rx="7" fill="url(#floor)"/>
+      <text x="56" y="74" fill="${light}" opacity=".72" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="3">${category}</text>
+      <text x="56" y="128" fill="${light}" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900">${brand}</text>
+      <text x="56" y="178" fill="${light}" opacity=".82" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700">${model}</text>
+      <text x="844" y="506" fill="${light}" opacity=".72" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">${hp}</text>
+    </svg>
+  `;
+
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
 
 async function getCarImageUrl(car) {
   if (imgCache[car.id] !== undefined) return imgCache[car.id];
 
-  try {
-    const url = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(car.wikiSearch)}&prop=pageimages&format=json&pithumbsize=600&origin=*`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('Network error');
-    const data = await res.json();
-    const pages = data.query && data.query.pages ? data.query.pages : {};
-    const page = Object.values(pages)[0];
-    const imgUrl = (page && page.thumbnail && page.thumbnail.source) ? page.thumbnail.source : null;
-    imgCache[car.id] = imgUrl;
-    return imgUrl;
-  } catch (e) {
-    imgCache[car.id] = null;
-    return null;
+  const searchTerms = [
+    car.wikiSearch,
+    `${car.brand} ${car.model} ${car.year}`,
+    `${car.brand} ${car.model} car`,
+  ].filter(Boolean);
+
+  for (const term of searchTerms) {
+    try {
+      const res = await fetch(buildWikiSearchUrl(term));
+      if (!res.ok) continue;
+      const data = await res.json();
+      const imgUrl = getWikiThumbnail(data);
+      if (imgUrl) {
+        imgCache[car.id] = imgUrl;
+        return imgUrl;
+      }
+    } catch (e) {
+      // Try the next search term, then fall back to a local generated image.
+    }
   }
+
+  const fallbackUrl = createCarFallbackImage(car);
+  imgCache[car.id] = fallbackUrl;
+  return fallbackUrl;
 }
 
 // ─── Formatting Helpers ───────────────────────────────────────────────────────

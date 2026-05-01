@@ -1,12 +1,11 @@
 // AutoMatch - App Controller
-// Handles page-specific logic for index, compare, and profile pages
-
-document.addEventListener('DOMContentLoaded', () => {
+// Scripts are at bottom of body — DOM is ready when this runs.
+(function() {
   const page = document.body.dataset.page;
   if (page === 'index')   initIndex();
   if (page === 'compare') initCompare();
   if (page === 'profile') initProfile();
-});
+})();
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // INDEX PAGE
@@ -42,12 +41,28 @@ function initIndex() {
     chipsContainer.appendChild(chip);
   });
 
+  const countEl = document.getElementById('filter-count');
+  const startBtn = document.getElementById('start-btn');
+  const resetFiltersBtn = document.getElementById('reset-filters-btn');
+
+  // ── Bubble helper ────────────────────────────────────────────────────────────
+  function setBubble(bubble, pct, text) {
+    // Correct for thumb radius (10px) so bubble stays centered over thumb at edges
+    bubble.style.left = `calc(${pct}% + ${(0.5 - pct / 100) * 20}px)`;
+    bubble.textContent = text;
+  }
+
+  function showBubble(bubble) { bubble.classList.add('visible'); }
+  function hideBubble(bubble) { bubble.classList.remove('visible'); }
+
   // ── HP slider ───────────────────────────────────────────────────────────────
-  const hpSliderMin = document.getElementById('hp-min');
-  const hpSliderMax = document.getElementById('hp-max');
-  const hpMinLabel  = document.getElementById('hp-min-label');
-  const hpMaxLabel  = document.getElementById('hp-max-label');
-  const hpTrack     = document.getElementById('hp-track-fill');
+  const hpSliderMin  = document.getElementById('hp-min');
+  const hpSliderMax  = document.getElementById('hp-max');
+  const hpMinLabel   = document.getElementById('hp-min-label');
+  const hpMaxLabel   = document.getElementById('hp-max-label');
+  const hpTrack      = document.getElementById('hp-track-fill');
+  const hpBubbleMin  = document.getElementById('hp-bubble-min');
+  const hpBubbleMax  = document.getElementById('hp-bubble-max');
 
   hpSliderMin.value = state.minHP;
   hpSliderMax.value = state.maxHP;
@@ -58,13 +73,26 @@ function initIndex() {
     if (min > max - 50) { hpSliderMin.value = max - 50; return; }
     state.minHP = min;
     state.maxHP = max;
-    hpMinLabel.textContent = min + ' PS';
-    hpMaxLabel.textContent = max === 2000 ? '2.000+ PS' : max + ' PS';
+    hpMinLabel.textContent = min.toLocaleString('de-DE') + ' PS';
+    hpMaxLabel.textContent = max === 2000 ? '2.000+ PS' : max.toLocaleString('de-DE') + ' PS';
     const pct1 = (min / 2000) * 100;
     const pct2 = (max / 2000) * 100;
     hpTrack.style.left  = pct1 + '%';
     hpTrack.style.width = (pct2 - pct1) + '%';
+    if (hpBubbleMin) setBubble(hpBubbleMin, pct1, min.toLocaleString('de-DE') + ' PS');
+    if (hpBubbleMax) setBubble(hpBubbleMax, pct2, max === 2000 ? '2.000+ PS' : max.toLocaleString('de-DE') + ' PS');
     updateCount();
+  }
+
+  if (hpBubbleMin && hpBubbleMax) {
+    hpSliderMin.addEventListener('mousedown',  () => showBubble(hpBubbleMin));
+    hpSliderMin.addEventListener('touchstart', () => showBubble(hpBubbleMin), { passive: true });
+    hpSliderMin.addEventListener('mouseup',    () => hideBubble(hpBubbleMin));
+    hpSliderMin.addEventListener('touchend',   () => hideBubble(hpBubbleMin));
+    hpSliderMax.addEventListener('mousedown',  () => showBubble(hpBubbleMax));
+    hpSliderMax.addEventListener('touchstart', () => showBubble(hpBubbleMax), { passive: true });
+    hpSliderMax.addEventListener('mouseup',    () => hideBubble(hpBubbleMax));
+    hpSliderMax.addEventListener('touchend',   () => hideBubble(hpBubbleMax));
   }
 
   hpSliderMin.addEventListener('input', updateHPSlider);
@@ -72,13 +100,15 @@ function initIndex() {
   updateHPSlider();
 
   // ── Price slider ─────────────────────────────────────────────────────────────
-  const priceSliderMin = document.getElementById('price-min');
-  const priceSliderMax = document.getElementById('price-max');
-  const priceMinLabel  = document.getElementById('price-min-label');
-  const priceMaxLabel  = document.getElementById('price-max-label');
-  const priceTrack     = document.getElementById('price-track-fill');
+  const priceSliderMin  = document.getElementById('price-min');
+  const priceSliderMax  = document.getElementById('price-max');
+  const priceMinLabel   = document.getElementById('price-min-label');
+  const priceMaxLabel   = document.getElementById('price-max-label');
+  const priceTrack      = document.getElementById('price-track-fill');
+  const priceBubbleMin  = document.getElementById('price-bubble-min');
+  const priceBubbleMax  = document.getElementById('price-bubble-max');
 
-  // Use log scale: slider 0-1000 maps to €20k–€2.5M
+  // Log scale: slider 0–1000 maps to €20k–€2.5M
   const PRICE_MIN_LOG = Math.log(20000);
   const PRICE_MAX_LOG = Math.log(2500000);
 
@@ -99,13 +129,28 @@ function initIndex() {
     if (rawMin > rawMax - 20) { priceSliderMin.value = rawMax - 20; return; }
     state.minPrice = sliderToPrice(rawMin);
     state.maxPrice = sliderToPrice(rawMax);
-    priceMinLabel.textContent = formatPrice(state.minPrice);
-    priceMaxLabel.textContent = state.maxPrice >= 2400000 ? '€ 2.500.000+' : formatPrice(state.maxPrice);
+    const labelMin = formatPrice(state.minPrice);
+    const labelMax = state.maxPrice >= 2400000 ? '€ 2.500.000+' : formatPrice(state.maxPrice);
+    priceMinLabel.textContent = labelMin;
+    priceMaxLabel.textContent = labelMax;
     const pct1 = (rawMin / 1000) * 100;
     const pct2 = (rawMax / 1000) * 100;
     priceTrack.style.left  = pct1 + '%';
     priceTrack.style.width = (pct2 - pct1) + '%';
+    if (priceBubbleMin) setBubble(priceBubbleMin, pct1, labelMin);
+    if (priceBubbleMax) setBubble(priceBubbleMax, pct2, labelMax);
     updateCount();
+  }
+
+  if (priceBubbleMin && priceBubbleMax) {
+    priceSliderMin.addEventListener('mousedown',  () => showBubble(priceBubbleMin));
+    priceSliderMin.addEventListener('touchstart', () => showBubble(priceBubbleMin), { passive: true });
+    priceSliderMin.addEventListener('mouseup',    () => hideBubble(priceBubbleMin));
+    priceSliderMin.addEventListener('touchend',   () => hideBubble(priceBubbleMin));
+    priceSliderMax.addEventListener('mousedown',  () => showBubble(priceBubbleMax));
+    priceSliderMax.addEventListener('touchstart', () => showBubble(priceBubbleMax), { passive: true });
+    priceSliderMax.addEventListener('mouseup',    () => hideBubble(priceBubbleMax));
+    priceSliderMax.addEventListener('touchend',   () => hideBubble(priceBubbleMax));
   }
 
   priceSliderMin.addEventListener('input', updatePriceSlider);
@@ -113,8 +158,6 @@ function initIndex() {
   updatePriceSlider();
 
   // ── Live counter ─────────────────────────────────────────────────────────────
-  const countEl = document.getElementById('filter-count');
-
   function updateCount() {
     engine.setFilters({
       categories: state.selectedCategories,
@@ -125,13 +168,13 @@ function initIndex() {
     });
     const count = engine.getFilteredCount();
     countEl.textContent = count + (count === 1 ? ' Auto entspricht' : ' Autos entsprechen') + ' deinen Filtern';
-    document.getElementById('start-btn').disabled = count < 2;
+    startBtn.disabled = count < 2;
   }
 
   updateCount();
 
   // ── Start button ──────────────────────────────────────────────────────────────
-  document.getElementById('start-btn').addEventListener('click', () => {
+  startBtn.addEventListener('click', () => {
     engine.setFilters({
       categories: state.selectedCategories,
       minHP: state.minHP,
@@ -143,7 +186,7 @@ function initIndex() {
   });
 
   // ── Reset filters ─────────────────────────────────────────────────────────────
-  document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+  resetFiltersBtn?.addEventListener('click', () => {
     state.selectedCategories = [];
     state.minHP = 0;
     state.maxHP = 2000;
@@ -329,21 +372,31 @@ function buildCarCard(car, side) {
   return card;
 }
 
+function revealLoadedImage(img, skeleton) {
+  if (!img || img.dataset.loaded === 'true') return;
+  img.dataset.loaded = 'true';
+  img.style.display = '';
+  if (skeleton) {
+    skeleton.style.opacity = '0';
+    setTimeout(() => skeleton.remove(), 300);
+  }
+}
+
 async function loadCardImage(car, card) {
   const skeleton = card.querySelector('.car-image-skeleton');
   const img = card.querySelector('.car-image');
 
   const url = await getCarImageUrl(car);
-  if (url) {
-    img.src = url;
-    img.onload = () => {
-      img.style.display = '';
-      skeleton.style.opacity = '0';
-      setTimeout(() => skeleton.remove(), 300);
-    };
-    img.onerror = () => {
-      // Keep skeleton on error
-    };
+  if (!url) return;
+
+  img.onload = () => revealLoadedImage(img, skeleton);
+  img.onerror = () => {
+    // Keep skeleton on error.
+  };
+  img.src = url;
+
+  if (img.complete && img.naturalWidth > 0) {
+    revealLoadedImage(img, skeleton);
   }
 }
 
@@ -502,13 +555,16 @@ function initProfile() {
       const skeleton = card.querySelector('.rec-image-skeleton');
       const img = card.querySelector('.rec-image');
       getCarImageUrl(car).then(url => {
-        if (url) {
-          img.src = url;
-          img.onload = () => {
-            img.style.display = '';
-            skeleton.style.opacity = '0';
-            setTimeout(() => skeleton.remove(), 300);
-          };
+        if (!url) return;
+
+        img.onload = () => revealLoadedImage(img, skeleton);
+        img.onerror = () => {
+          // Keep skeleton on error.
+        };
+        img.src = url;
+
+        if (img.complete && img.naturalWidth > 0) {
+          revealLoadedImage(img, skeleton);
         }
       });
     });
