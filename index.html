@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AutoMatch – Finde dein Traumauto. Vergleiche Autos und entdecke personalisierte Empfehlungen.">
+  <title>AutoMatch – Finde dein Traumauto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+
+  <!-- ── Navigation ────────────────────────────────────────────────────────── -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">A</div>
+      <div>
+        <div class="nav-logo-text">AutoMatch</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a href="compare.html" class="nav-link">Vergleichen</a>
+      <a href="profile.html" class="nav-link">Mein Profil</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ──────────────────────────────────────────────────────────────── -->
+  <section class="index-hero">
+    <span class="hero-eyebrow">Tinder für Autos</span>
+    <h1 class="hero-title">Finde dein<br>Traumauto</h1>
+    <p class="hero-subtitle">
+      Vergleiche zwei Autos, wähle deinen Favoriten – und wir lernen, welches Auto wirklich zu dir passt.
+    </p>
+  </section>
+
+  <!-- ── Filters ────────────────────────────────────────────────────────────── -->
+  <div class="filters-section">
+
+    <!-- Category chips -->
+    <div class="filter-block">
+      <div class="filter-label">
+        <span>Karosserieform</span>
+        <span style="font-size:12px;font-weight:400;text-transform:none;letter-spacing:0;">Mehrfachauswahl möglich</span>
+      </div>
+      <div class="chips-wrap" id="category-chips">
+        <!-- Chips inserted by app.js -->
+      </div>
+    </div>
+
+    <!-- HP slider -->
+    <div class="filter-block">
+      <div class="filter-label">Leistung (PS)</div>
+      <div class="range-labels">
+        <span id="hp-min-label">0 PS</span>
+        <span id="hp-max-label">2.000+ PS</span>
+      </div>
+      <div class="range-slider-wrap">
+        <div class="range-track">
+          <div class="range-track-fill" id="hp-track-fill" style="left:0%;width:100%"></div>
+        </div>
+        <input type="range" id="hp-min" min="0" max="2000" step="50" value="0">
+        <input type="range" id="hp-max" min="0" max="2000" step="50" value="2000">
+      </div>
+    </div>
+
+    <!-- Price slider -->
+    <div class="filter-block">
+      <div class="filter-label">Neupreis</div>
+      <div class="range-labels">
+        <span id="price-min-label">€ 20.000</span>
+        <span id="price-max-label">€ 2.500.000+</span>
+      </div>
+      <div class="range-slider-wrap">
+        <div class="range-track">
+          <div class="range-track-fill" id="price-track-fill" style="left:0%;width:100%"></div>
+        </div>
+        <input type="range" id="price-min" min="0" max="1000" step="5" value="0">
+        <input type="range" id="price-max" min="0" max="1000" step="5" value="1000">
+      </div>
+    </div>
+
+    <!-- Footer: count + CTA -->
+    <div class="filter-footer">
+      <div>
+        <div id="filter-count" class="filter-count-text">40 Autos entsprechen deinen Filtern</div>
+        <div class="text-small text-muted" style="margin-top:4px;">Wähle Kategorien oder passe die Slider an</div>
+      </div>
+      <div class="filter-cta">
+        <button id="reset-filters-btn" class="btn btn--outline" type="button">
+          Filter zurücksetzen
+        </button>
+        <button id="start-btn" class="btn btn--primary btn--lg" type="button">
+          Los geht's &rarr;
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── How it works ────────────────────────────────────────────────────────── -->
+  <div style="max-width:840px;margin:0 auto;padding:0 32px 80px;">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+      <div style="text-align:center;padding:32px 20px;background:var(--gray-50);border-radius:var(--radius-lg);">
+        <div style="font-size:36px;margin-bottom:12px;">🏎️</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px;">Vergleiche</div>
+        <div style="font-size:14px;color:var(--gray-600);line-height:1.5;">Sieh dir zwei Autos gleichzeitig an und wähle deinen Favoriten</div>
+      </div>
+      <div style="text-align:center;padding:32px 20px;background:var(--gray-50);border-radius:var(--radius-lg);">
+        <div style="font-size:36px;margin-bottom:12px;">🧠</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px;">Lerne kennen</div>
+        <div style="font-size:14px;color:var(--gray-600);line-height:1.5;">Unser Algorithmus erkennt deine Vorlieben bei Leistung, Stil & Preis</div>
+      </div>
+      <div style="text-align:center;padding:32px 20px;background:var(--gray-50);border-radius:var(--radius-lg);">
+        <div style="font-size:36px;margin-bottom:12px;">⭐</div>
+        <div style="font-size:16px;font-weight:700;margin-bottom:8px;">Entdecke</div>
+        <div style="font-size:14px;color:var(--gray-600);line-height:1.5;">Erhalte personalisierte Empfehlungen – dein Traumauto wartet</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/cars.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

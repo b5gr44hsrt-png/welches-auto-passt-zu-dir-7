@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AutoMatch – Vergleiche Autos und finde dein Traumauto.">
+  <title>AutoMatch – Vergleichen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="compare">
+
+  <!-- ── Navigation ────────────────────────────────────────────────────────── -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo" id="index-btn">
+      <div class="nav-logo-mark">A</div>
+      <div>
+        <div class="nav-logo-text">AutoMatch</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-link">Filter</a>
+      <a href="profile.html" class="nav-link" id="results-nav-btn">Mein Profil</a>
+    </div>
+  </nav>
+
+  <!-- ── Compare header (sticky) ─────────────────────────────────────────────── -->
+  <div class="compare-header">
+    <div class="compare-progress">
+      <span id="progress-count">0 Vergleiche gemacht</span>
+    </div>
+    <button class="results-btn" id="results-btn" disabled>
+      Ergebnisse &rarr;
+    </button>
+  </div>
+
+  <!-- ── Compare main ────────────────────────────────────────────────────────── -->
+  <main class="compare-main">
+
+    <!-- Instruction text (only before first choice) -->
+    <div class="compare-instruction" id="compare-instruction" style="text-align:center;max-width:480px;">
+      <div style="font-size:14px;color:var(--gray-600);line-height:1.6;">
+        <strong style="color:var(--black);">Klicke auf das Auto, das du bevorzugst.</strong><br>
+        Nutze ← → auf der Tastatur oder tippe auf das Auto.
+      </div>
+    </div>
+
+    <!-- VS divider label (mobile) -->
+    <div class="compare-vs-label">— vs —</div>
+
+    <!-- Car arena: cards injected here -->
+    <div class="compare-arena" id="compare-arena">
+      <!-- Loading state -->
+      <div class="car-card" style="pointer-events:none;">
+        <div class="car-image-wrap">
+          <div class="car-image-skeleton shimmer"></div>
+        </div>
+        <div class="car-info">
+          <div style="height:12px;background:var(--gray-200);border-radius:4px;margin-bottom:8px;width:40%" class="shimmer"></div>
+          <div style="height:24px;background:var(--gray-200);border-radius:6px;margin-bottom:16px;width:80%" class="shimmer"></div>
+          <div class="car-specs">
+            <div class="spec-item">
+              <div style="height:10px;background:var(--gray-200);border-radius:3px;margin-bottom:4px;width:60%" class="shimmer"></div>
+              <div style="height:16px;background:var(--gray-200);border-radius:4px;width:70%" class="shimmer"></div>
+            </div>
+            <div class="spec-item">
+              <div style="height:10px;background:var(--gray-200);border-radius:3px;margin-bottom:4px;width:50%" class="shimmer"></div>
+              <div style="height:16px;background:var(--gray-200);border-radius:4px;width:60%" class="shimmer"></div>
+            </div>
+            <div class="spec-item">
+              <div style="height:10px;background:var(--gray-200);border-radius:3px;margin-bottom:4px;width:55%" class="shimmer"></div>
+              <div style="height:16px;background:var(--gray-200);border-radius:4px;width:65%" class="shimmer"></div>
+            </div>
+            <div class="spec-item">
+              <div style="height:10px;background:var(--gray-200);border-radius:3px;margin-bottom:4px;width:70%" class="shimmer"></div>
+              <div style="height:16px;background:var(--gray-200);border-radius:4px;width:80%" class="shimmer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="car-card" style="pointer-events:none;">
+        <div class="car-image-wrap">
+          <div class="car-image-skeleton shimmer"></div>
+        </div>
+        <div class="car-info">
+          <div style="height:12px;background:var(--gray-200);border-radius:4px;margin-bottom:8px;width:40%" class="shimmer"></div>
+          <div style="height:24px;background:var(--gray-200);border-radius:6px;margin-bottom:16px;width:80%" class="shimmer"></div>
+          <div class="car-specs">
+            <div class="spec-item">
+              <div style="height:10px;background:var(--gray-200);border-radius:3px;margin-bottom:4px;width:60%" class="shimmer"></div>
+              <div style="height:16px;background:var(--gray-200);border-radius:4px;width:70%" class="shimmer"></div>
+            </div>
+            <div class="spec-item">
+              <div style="height:10px;background:var(--gray-200);border-radius:3px;margin-bottom:4px;width:50%" class="shimmer"></div>
+              <div style="height:16px;background:var(--gray-200);border-radius:4px;width:60%" class="shimmer"></div>
+            </div>
+            <div class="spec-item">
+              <div style="height:10px;background:var(--gray-200);border-radius:3px;margin-bottom:4px;width:55%" class="shimmer"></div>
+              <div style="height:16px;background:var(--gray-200);border-radius:4px;width:65%" class="shimmer"></div>
+            </div>
+            <div class="spec-item">
+              <div style="height:10px;background:var(--gray-200);border-radius:3px;margin-bottom:4px;width:70%" class="shimmer"></div>
+              <div style="height:16px;background:var(--gray-200);border-radius:4px;width:80%" class="shimmer"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer: skip button -->
+    <div class="compare-footer">
+      <button class="skip-btn" id="skip-btn" type="button">
+        Überspringen
+      </button>
+      <div class="keyboard-hint">← Linkes Auto &nbsp;|&nbsp; Rechtes Auto →</div>
+    </div>
+
+  </main>
+
+  <script src="js/cars.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    // Hide instruction text after first choice
+    (function() {
+      const instr = document.getElementById('compare-instruction');
+      if (engine.profile.totalComparisons > 0 && instr) {
+        instr.style.display = 'none';
+      }
+      // Remove on first choice
+      document.addEventListener('click', function handler(e) {
+        if (e.target.closest('.car-card') && instr) {
+          instr.style.opacity = '0';
+          instr.style.transition = 'opacity 0.3s ease';
+          setTimeout(() => { if (instr.parentNode) instr.style.display = 'none'; }, 300);
+          document.removeEventListener('click', handler);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
