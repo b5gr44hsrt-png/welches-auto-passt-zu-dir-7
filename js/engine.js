@@ -189,12 +189,20 @@ const engine = new PreferenceEngine();
 
 // ─── Wikipedia Image Cache & Loader ──────────────────────────────────────────
 const imgCache = {};
+const fallbackImgCache = {};
 const WIKI_API_URL = 'https://en.wikipedia.org/w/api.php';
+const IMAGE_FETCH_TIMEOUT_MS = 3500;
 
 function getWikiThumbnail(data) {
   const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
   const page = pages.find(item => item.thumbnail && item.thumbnail.source);
-  return page ? page.thumbnail.source : null;
+  return page ? normalizeImageUrl(page.thumbnail.source) : null;
+}
+
+function normalizeImageUrl(url) {
+  if (!url) return null;
+  if (url.startsWith('//')) return `https:${url}`;
+  return url.replace(/^http:/, 'https:');
 }
 
 function buildWikiSearchUrl(term) {
@@ -211,6 +219,21 @@ function buildWikiSearchUrl(term) {
   });
 
   return `${WIKI_API_URL}?${params.toString()}`;
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = IMAGE_FETCH_TIMEOUT_MS) {
+  if (typeof AbortController === 'undefined') {
+    return fetch(url);
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function escapeSvgText(value) {
@@ -277,6 +300,14 @@ function createCarFallbackImage(car) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 
+function getCarFallbackImageUrl(car) {
+  if (!fallbackImgCache[car.id]) {
+    fallbackImgCache[car.id] = createCarFallbackImage(car);
+  }
+
+  return fallbackImgCache[car.id];
+}
+
 async function getCarImageUrl(car) {
   if (imgCache[car.id] !== undefined) return imgCache[car.id];
 
@@ -288,7 +319,7 @@ async function getCarImageUrl(car) {
 
   for (const term of searchTerms) {
     try {
-      const res = await fetch(buildWikiSearchUrl(term));
+      const res = await fetchJsonWithTimeout(buildWikiSearchUrl(term));
       if (!res.ok) continue;
       const data = await res.json();
       const imgUrl = getWikiThumbnail(data);
@@ -301,7 +332,7 @@ async function getCarImageUrl(car) {
     }
   }
 
-  const fallbackUrl = createCarFallbackImage(car);
+  const fallbackUrl = getCarFallbackImageUrl(car);
   imgCache[car.id] = fallbackUrl;
   return fallbackUrl;
 }
