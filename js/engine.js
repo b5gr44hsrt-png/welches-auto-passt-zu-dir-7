@@ -187,8 +187,176 @@ class PreferenceEngine {
 // Singleton
 const engine = new PreferenceEngine();
 
-// Car-only renderer: avoids external page images that may be logos or buildings.
+// Car image loader: show a local car illustration first, then upgrade to a
+// vetted Wikimedia Commons photo only when the file metadata looks car-specific.
 const fallbackImgCache = {};
+const photoImgCache = {};
+const COMMONS_API_URL = 'https://commons.wikimedia.org/w/api.php';
+const IMAGE_FETCH_TIMEOUT_MS = 3500;
+const BLOCKED_IMAGE_TERMS = [
+  'logo', 'emblem', 'badge', 'icon', 'symbol', 'wordmark', 'insignia',
+  'flag', 'map', 'diagram', 'chart', 'drawing', 'render', 'transparent',
+  'poster', 'advert', 'brochure', 'sign', 'billboard', 'license',
+  'interior', 'dashboard', 'steering', 'engine', 'motor', 'wheel', 'rim',
+  'headlight', 'taillight', 'museum', 'factory', 'plant', 'building',
+  'headquarters', 'dealership', 'showroom', 'garage', 'people', 'person',
+  'man', 'woman', 'driver', 'portrait', 'team', 'owner',
+];
+
+function normalizeSearchText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function stripHtml(value) {
+  return String(value || '').replace(/<[^>]*>/g, ' ');
+}
+
+function getSearchTokens(value) {
+  return normalizeSearchText(value)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(/\s+/)
+    .filter(token => token.length > 1);
+}
+
+function getCarIdentityTokens(car) {
+  const weakTokens = new Set([
+    'competition', 'performance', 'turbo', 'biturbo', 'super', 'sport',
+    'coupe', 'cabrio', 'cabriolet', 'sedan', 'avant', 'estate', 'touring',
+    'spyder', 'spider', 'roadster', 'class', 'series', 'model',
+  ]);
+
+  const brandTokens = getSearchTokens(car.brand);
+  const modelTokens = getSearchTokens(car.model)
+    .filter(token => !weakTokens.has(token));
+
+  return {
+    brandTokens,
+    modelTokens: modelTokens.length > 0 ? modelTokens : getSearchTokens(car.model),
+  };
+}
+
+function getCommonsSearchTerms(car) {
+  const compactModel = car.model
+    .replace(/\b(competition|performance|turbo|biturbo|super|sport)\b/ig, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  return [
+    `${car.brand} ${car.model} car`,
+    car.wikiSearch ? `${car.wikiSearch} car` : null,
+    compactModel && compactModel !== car.model ? `${car.brand} ${compactModel} car` : null,
+  ].filter(Boolean);
+}
+
+function buildCommonsSearchUrl(term) {
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    origin: '*',
+    generator: 'search',
+    gsrnamespace: '6',
+    gsrsearch: `${term} -logo -emblem -badge -symbol -icon`,
+    gsrlimit: '12',
+    prop: 'imageinfo',
+    iiprop: 'url|mime|size|extmetadata',
+    iiurlwidth: '900',
+  });
+
+  return `${COMMONS_API_URL}?${params.toString()}`;
+}
+
+async function fetchJsonWithTimeout(url, timeoutMs = IMAGE_FETCH_TIMEOUT_MS) {
+  if (typeof AbortController === 'undefined') {
+    return fetch(url);
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function getCommonsCandidates(data) {
+  const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
+  return pages
+    .map(page => {
+      const info = page.imageinfo && page.imageinfo[0];
+      if (!info) return null;
+
+      const meta = info.extmetadata || {};
+      const description = stripHtml(meta.ImageDescription && meta.ImageDescription.value);
+      const objectName = stripHtml(meta.ObjectName && meta.ObjectName.value);
+      const text = `${page.title || ''} ${objectName} ${description}`;
+
+      return {
+        url: info.thumburl || info.url,
+        mime: info.mime || '',
+        width: info.thumbwidth || info.width || 0,
+        height: info.thumbheight || info.height || 0,
+        text,
+      };
+    })
+    .filter(Boolean);
+}
+
+function scoreCommonsCandidate(candidate, car) {
+  if (!candidate.url) return null;
+  if (!/^image\/(jpeg|png|webp)$/i.test(candidate.mime)) return null;
+  if (candidate.width < 360 || candidate.height < 220) return null;
+
+  const text = normalizeSearchText(candidate.text);
+  if (BLOCKED_IMAGE_TERMS.some(term => new RegExp(`\\b${term}\\b`).test(text))) {
+    return null;
+  }
+
+  const { brandTokens, modelTokens } = getCarIdentityTokens(car);
+  const brandHits = brandTokens.filter(token => text.includes(token)).length;
+  const modelHits = modelTokens.filter(token => text.includes(token)).length;
+
+  if (brandHits === 0 || modelHits === 0) return null;
+
+  const vehicleWords = ['car', 'auto', 'automobile', 'vehicle', 'coupe', 'suv', 'sedan', 'cabrio', 'roadster', 'touring'];
+  const vehicleHits = vehicleWords.filter(word => new RegExp(`\\b${word}\\b`).test(text)).length;
+
+  return {
+    url: candidate.url,
+    score: brandHits * 4 + modelHits * 3 + vehicleHits + Math.min(candidate.width / 300, 4),
+  };
+}
+
+async function getCommonsCarPhotoUrl(car) {
+  if (photoImgCache[car.id] !== undefined) return photoImgCache[car.id];
+
+  let best = null;
+  for (const term of getCommonsSearchTerms(car)) {
+    try {
+      const res = await fetchJsonWithTimeout(buildCommonsSearchUrl(term));
+      if (!res.ok) continue;
+
+      const data = await res.json();
+      const candidates = getCommonsCandidates(data)
+        .map(candidate => scoreCommonsCandidate(candidate, car))
+        .filter(Boolean)
+        .sort((a, b) => b.score - a.score);
+
+      if (candidates[0] && (!best || candidates[0].score > best.score)) {
+        best = candidates[0];
+      }
+    } catch (e) {
+      // Keep the local car illustration if Commons is unavailable.
+    }
+  }
+
+  photoImgCache[car.id] = best ? best.url : null;
+  return photoImgCache[car.id];
+}
 function escapeSvgText(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     '&': '&amp;',
@@ -262,7 +430,7 @@ function getCarFallbackImageUrl(car) {
 }
 
 async function getCarImageUrl(car) {
-  return getCarFallbackImageUrl(car);
+  return await getCommonsCarPhotoUrl(car) || getCarFallbackImageUrl(car);
 }
 
 // ─── Formatting Helpers ───────────────────────────────────────────────────────

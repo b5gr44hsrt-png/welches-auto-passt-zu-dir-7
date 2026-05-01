@@ -390,13 +390,46 @@ function showImageUrl(img, skeleton, url) {
   }
 }
 
+function preloadImage(url, timeoutMs = 5000) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const timeout = setTimeout(() => {
+      image.onload = null;
+      image.onerror = null;
+      reject(new Error('Image load timeout'));
+    }, timeoutMs);
+
+    image.onload = () => {
+      clearTimeout(timeout);
+      resolve(url);
+    };
+
+    image.onerror = () => {
+      clearTimeout(timeout);
+      reject(new Error('Image failed to load'));
+    };
+
+    image.src = url;
+  });
+}
+
 async function loadCardImage(car, card) {
   const skeleton = card.querySelector('.car-image-skeleton, .rec-image-skeleton');
   const img = card.querySelector('.car-image, .rec-image');
   if (!img) return;
 
+  const fallbackUrl = getCarFallbackImageUrl(car);
+  showImageUrl(img, skeleton, fallbackUrl);
+
   const url = await getCarImageUrl(car);
-  showImageUrl(img, skeleton, url);
+  if (!url || url === fallbackUrl || img.dataset.src === url) return;
+
+  try {
+    await preloadImage(url);
+    showImageUrl(img, null, url);
+  } catch (e) {
+    // The local car illustration is already visible.
+  }
 }
 
 function chooseCard(side) {
