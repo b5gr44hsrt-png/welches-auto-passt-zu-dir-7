@@ -1,12 +1,5 @@
 // AutoMatch - App Controller
 // Scripts are at bottom of body — DOM is ready when this runs.
-(function() {
-  const page = document.body.dataset.page;
-  if (page === 'index')   initIndex();
-  if (page === 'compare') initCompare();
-  if (page === 'profile') initProfile();
-})();
-
 // ═══════════════════════════════════════════════════════════════════════════════
 // INDEX PAGE
 // ═══════════════════════════════════════════════════════════════════════════════
@@ -327,7 +320,7 @@ function buildCarCard(car, side) {
       <div class="car-image-skeleton">
         <span class="car-image-initial">${initial}</span>
       </div>
-      <img class="car-image" src="" alt="${car.brand} ${car.model}" style="display:none" loading="lazy">
+      <img class="car-image" alt="${car.brand} ${car.model}" decoding="async">
       <div class="car-category-badge">${primaryCat}</div>
     </div>
     <div class="car-info">
@@ -387,6 +380,7 @@ function showImageUrl(img, skeleton, url) {
 
   img.dataset.loaded = 'false';
   img.dataset.src = url;
+  img.style.display = '';
   img.onload = () => revealLoadedImage(img, skeleton);
   img.onerror = () => revealLoadedImage(img, skeleton);
   img.src = url;
@@ -571,7 +565,7 @@ function initProfile() {
           <div class="rec-image-skeleton">
             <span class="rec-image-initial">${car.brand.charAt(0)}</span>
           </div>
-          <img class="rec-image" src="" alt="${car.brand} ${car.model}" style="display:none">
+          <img class="rec-image" alt="${car.brand} ${car.model}" decoding="async">
           <div class="match-badge">${score}%</div>
           <div class="rec-category-badge">${getPrimaryCategory(car)}</div>
         </div>
@@ -608,3 +602,10 @@ function initProfile() {
     location.href = 'index.html';
   });
 }
+
+(function() {
+  const page = document.body.dataset.page;
+  if (page === 'index')   initIndex();
+  if (page === 'compare') initCompare();
+  if (page === 'profile') initProfile();
+})();
