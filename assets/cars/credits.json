@@ -1,0 +1,2006 @@
+{
+  "generatedAt": "2026-05-01T19:08:46.965Z",
+  "note": "Generated SVGs are local placeholders. Commons credits are used for cars with prepared WebP assets.",
+  "credits": [
+    {
+      "id": "bmw-m4-2024",
+      "car": "BMW M4 Competition",
+      "credit": "Ank Kumar",
+      "title": "File:2015 BMW M4 DTM touring race car at Hockenheimring, Germany (Ank Kumar, Infosys Limited) 01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2015_BMW_M4_DTM_touring_race_car_at_Hockenheimring,_Germany_(Ank_Kumar,_Infosys_Limited)_01.jpg",
+      "type": "commons"
+    },
+    {
+      "id": "porsche-911-carrera-s-2024",
+      "car": "Porsche 911 Carrera S",
+      "credit": "MercurySable99",
+      "title": "File:2011 Porsche 911 Carrera S coupe, rear right, 06-07-2025.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Porsche_911_Carrera_S_coupe,_rear_right,_06-07-2025.jpg",
+      "type": "commons"
+    },
+    {
+      "id": "audi-rs5-2024",
+      "car": "Audi RS5 Coupé",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "commons"
+    },
+    {
+      "id": "mercedes-amg-c63s-2024",
+      "car": "Mercedes-AMG C 63 S E Performance",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ford-mustang-gt-2024",
+      "car": "Ford Mustang GT",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m4-cabriolet-2024",
+      "car": "BMW M4 Competition Cabriolet",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-911-targa-4s-2024",
+      "car": "Porsche 911 Targa 4S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-e450-cabriolet-2024",
+      "car": "Mercedes-Benz E 450 Cabriolet",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-a5-cabriolet-2024",
+      "car": "Audi A5 Cabriolet",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-x5m-2024",
+      "car": "BMW X5 M Competition",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-gle63s-2024",
+      "car": "Mercedes-AMG GLE 63 S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-cayenne-turbo-gt-2024",
+      "car": "Porsche Cayenne Turbo GT",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-rsq8-2024",
+      "car": "Audi RS Q8",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lamborghini-urus-s-2024",
+      "car": "Lamborghini Urus S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "range-rover-sport-svr-2023",
+      "car": "Range Rover Sport SVR",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ferrari-purosangue-2024",
+      "car": "Ferrari Purosangue",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ferrari-296-gtb-2024",
+      "car": "Ferrari 296 GTB",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lamborghini-huracan-sto-2024",
+      "car": "Lamborghini Huracán STO",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mclaren-750s-2024",
+      "car": "McLaren 750S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-718-cayman-gt4rs-2024",
+      "car": "Porsche 718 Cayman GT4 RS",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m2-2024",
+      "car": "BMW M2",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "nissan-gtr-nismo-2024",
+      "car": "Nissan GT-R Nismo",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "aston-martin-vantage-2024",
+      "car": "Aston Martin Vantage",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m5-2024",
+      "car": "BMW M5",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-e63s-2024",
+      "car": "Mercedes-AMG E 63 S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-rs7-2024",
+      "car": "Audi RS7 Sportback",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-panamera-turbo-e-hybrid-2024",
+      "car": "Porsche Panamera Turbo E-Hybrid",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "tesla-model-s-plaid-2024",
+      "car": "Tesla Model S Plaid",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m3-touring-2024",
+      "car": "BMW M3 Competition Touring",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-rs6-avant-2024",
+      "car": "Audi RS6 Avant",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-e63s-tmodell-2024",
+      "car": "Mercedes-AMG E 63 S T-Modell",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "tesla-model3-performance-2024",
+      "car": "Tesla Model 3 Performance",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-ix-m60-2024",
+      "car": "BMW iX M60",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-rs-etron-gt-2024",
+      "car": "Audi RS e-tron GT",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-taycan-turbo-s-2024",
+      "car": "Porsche Taycan Turbo S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "rimac-nevera-2024",
+      "car": "Rimac Nevera",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "vw-multivan-2024",
+      "car": "Volkswagen Multivan",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-v300d-2024",
+      "car": "Mercedes-Benz V 300 d",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ford-f150-raptor-r-2024",
+      "car": "Ford F-150 Raptor R",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ram-1500-trx-2024",
+      "car": "Ram 1500 TRX",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "chevrolet-corvette-z06-2024",
+      "car": "Chevrolet Corvette Z06",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "alpine-a110-gt-2024",
+      "car": "Alpine A110 GT",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "honda-civic-type-r-2024",
+      "car": "Honda Civic Type R",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "toyota-gr86-2024",
+      "car": "Toyota GR86",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lotus-emira-v6-2024",
+      "car": "Lotus Emira V6",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "alfa-romeo-giulia-gta-2024",
+      "car": "Alfa Romeo Giulia GTA",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "dodge-challenger-hellcat-2023",
+      "car": "Dodge Challenger SRT Hellcat",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-sl63-amg-2024",
+      "car": "Mercedes-AMG SL 63",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-z4-m40i-2024",
+      "car": "BMW Z4 M40i",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mazda-mx5-2024",
+      "car": "Mazda MX-5 Roadster",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ferrari-roma-spider-2024",
+      "car": "Ferrari Roma Spider",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lamborghini-huracan-evo-spyder-2024",
+      "car": "Lamborghini Huracán Evo Spyder",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bentley-bentayga-s-2024",
+      "car": "Bentley Bentayga S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "rolls-royce-cullinan-2024",
+      "car": "Rolls-Royce Cullinan",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "alfa-romeo-stelvio-qv-2024",
+      "car": "Alfa Romeo Stelvio Quadrifoglio",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "maserati-levante-trofeo-2024",
+      "car": "Maserati Levante Trofeo",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-x6m-2024",
+      "car": "BMW X6 M Competition",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-macan-gts-2024",
+      "car": "Porsche Macan GTS",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "jeep-grand-cherokee-trackhawk-2023",
+      "car": "Jeep Grand Cherokee Trackhawk",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "toyota-land-cruiser-300-2024",
+      "car": "Toyota Land Cruiser 300",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bugatti-chiron-supersport-2024",
+      "car": "Bugatti Chiron Super Sport",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "maserati-mc20-2024",
+      "car": "Maserati MC20",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-gt63s-2024",
+      "car": "Mercedes-AMG GT 63 S E Performance",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "chevrolet-corvette-eray-2024",
+      "car": "Chevrolet Corvette E-Ray",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "pagani-huayra-r-2024",
+      "car": "Pagani Huayra R",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-911-gt3-rs-2024",
+      "car": "Porsche 911 GT3 RS",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ktm-x-bow-gt-xr-2024",
+      "car": "KTM X-BOW GT-XR",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "rolls-royce-ghost-2024",
+      "car": "Rolls-Royce Ghost",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bentley-flying-spur-w12-2024",
+      "car": "Bentley Flying Spur W12",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-s63-2024",
+      "car": "Mercedes-AMG S 63 E Performance",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m760e-2024",
+      "car": "BMW M760e xDrive",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "maserati-quattroporte-trofeo-2024",
+      "car": "Maserati Quattroporte Trofeo",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "volvo-v90-crosscountry-2024",
+      "car": "Volvo V90 Cross Country B6",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "vw-arteon-shooting-brake-r-2024",
+      "car": "Volkswagen Arteon Shooting Brake R",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "jaguar-xf-sportbrake-2024",
+      "car": "Jaguar XF Sportbrake P300",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-eqs53-amg-2024",
+      "car": "Mercedes-AMG EQS 53",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-i4-m50-2024",
+      "car": "BMW i4 M50",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lucid-air-sapphire-2024",
+      "car": "Lucid Air Sapphire",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "tesla-model-x-plaid-2024",
+      "car": "Tesla Model X Plaid",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "hyundai-ioniq5-n-2024",
+      "car": "Hyundai IONIQ 5 N",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "kia-ev6-gt-2024",
+      "car": "Kia EV6 GT",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "polestar-3-2024",
+      "car": "Polestar 3 Long Range Dual Motor",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lotus-evija-2024",
+      "car": "Lotus Evija",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "byd-yangwang-u9-2024",
+      "car": "BYD Yangwang U9",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "toyota-hilux-invincible-2024",
+      "car": "Toyota Hilux Invincible",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "vw-amarok-v6-2024",
+      "car": "Volkswagen Amarok V6 TDI",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "rivian-r1t-2024",
+      "car": "Rivian R1T Quad-Motor",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "toyota-gr-supra-3-0-2024",
+      "car": "Toyota GR Supra 3.0",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "nissan-z-performance-2024",
+      "car": "Nissan Z Performance",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lexus-rc-f-track-edition-2024",
+      "car": "Lexus RC F Track Edition",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "jaguar-f-type-r-coupe-2024",
+      "car": "Jaguar F-Type R Coupe",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "subaru-brz-ts-2024",
+      "car": "Subaru BRZ tS",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ford-mustang-dark-horse-2024",
+      "car": "Ford Mustang Dark Horse",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m240i-xdrive-coupe-2024",
+      "car": "BMW M240i xDrive Coupe",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-tt-rs-coupe-2022",
+      "car": "Audi TT RS Coupe",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-cle-53-coupe-2024",
+      "car": "Mercedes-AMG CLE 53 Coupe",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-911-turbo-s-2024",
+      "car": "Porsche 911 Turbo S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-911-dakar-2024",
+      "car": "Porsche 911 Dakar",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "aston-martin-db12-coupe-2024",
+      "car": "Aston Martin DB12 Coupe",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ferrari-812-competizione-2023",
+      "car": "Ferrari 812 Competizione",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lamborghini-revuelto-2024",
+      "car": "Lamborghini Revuelto",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mclaren-artura-2024",
+      "car": "McLaren Artura",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "maserati-granturismo-trofeo-2024",
+      "car": "Maserati GranTurismo Trofeo",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "alfa-romeo-4c-coupe-2020",
+      "car": "Alfa Romeo 4C Coupe",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "chevrolet-camaro-zl1-2024",
+      "car": "Chevrolet Camaro ZL1",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "dodge-charger-daytona-scat-pack-2025",
+      "car": "Dodge Charger Daytona Scat Pack",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "hyundai-elantra-n-2024",
+      "car": "Hyundai Elantra N",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-718-boxster-gts-4-0-2024",
+      "car": "Porsche 718 Boxster GTS 4.0",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m850i-xdrive-cabriolet-2024",
+      "car": "BMW M850i xDrive Cabriolet",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-cle-53-cabriolet-2024",
+      "car": "Mercedes-AMG CLE 53 Cabriolet",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-tt-roadster-45-tfsi-2022",
+      "car": "Audi TT Roadster 45 TFSI",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mini-cooper-s-cabrio-2024",
+      "car": "MINI Cooper S Cabrio",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bentley-continental-gtc-speed-2024",
+      "car": "Bentley Continental GTC Speed",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "maserati-mc20-cielo-2024",
+      "car": "Maserati MC20 Cielo",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "aston-martin-db12-volante-2024",
+      "car": "Aston Martin DB12 Volante",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "chevrolet-corvette-stingray-convertible-2024",
+      "car": "Chevrolet Corvette Stingray Convertible",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lexus-lc-500-convertible-2024",
+      "car": "Lexus LC 500 Convertible",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-x3-m40i-2024",
+      "car": "BMW X3 M40i",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-x7-m60i-2024",
+      "car": "BMW X7 M60i",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-glc-43-4matic-2024",
+      "car": "Mercedes-AMG GLC 43 4MATIC",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-g-63-2024",
+      "car": "Mercedes-AMG G 63",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-sq7-tfsi-2024",
+      "car": "Audi SQ7 TFSI",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-q7-55-tfsi-2024",
+      "car": "Audi Q7 55 TFSI",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-macan-4-electric-2024",
+      "car": "Porsche Macan 4 Electric",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-cayenne-e-hybrid-2024",
+      "car": "Porsche Cayenne E-Hybrid",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "tesla-model-y-performance-2024",
+      "car": "Tesla Model Y Performance",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "volvo-ex90-twin-motor-performance-2025",
+      "car": "Volvo EX90 Twin Motor Performance",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "kia-ev9-gt-line-2024",
+      "car": "Kia EV9 GT-Line",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "hyundai-ioniq-9-awd-2025",
+      "car": "Hyundai Ioniq 9 AWD",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "volkswagen-id-4-gtx-2024",
+      "car": "Volkswagen ID.4 GTX",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "skoda-enyaq-rs-2024",
+      "car": "Skoda Enyaq RS",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ford-mustang-mach-e-gt-2024",
+      "car": "Ford Mustang Mach-E GT",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "genesis-electrified-gv70-2024",
+      "car": "Genesis Electrified GV70",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "toyota-rav4-plug-in-hybrid-2024",
+      "car": "Toyota RAV4 Plug-in Hybrid",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "honda-cr-v-e-phev-2024",
+      "car": "Honda CR-V e:PHEV",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m340i-xdrive-limousine-2024",
+      "car": "BMW M340i xDrive Limousine",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-530e-limousine-2024",
+      "car": "BMW 530e Limousine",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-benz-c-300-2024",
+      "car": "Mercedes-Benz C 300",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-amg-cla-45-s-2024",
+      "car": "Mercedes-AMG CLA 45 S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-s4-tdi-2024",
+      "car": "Audi S4 TDI",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-a8-60-tfsi-e-2024",
+      "car": "Audi A8 60 TFSI e",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "tesla-model-s-long-range-2024",
+      "car": "Tesla Model S Long Range",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "tesla-model-3-performance-highland-2024",
+      "car": "Tesla Model 3 Performance Highland",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "hyundai-ioniq-6-awd-2024",
+      "car": "Hyundai Ioniq 6 AWD",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-i5-m60-xdrive-2024",
+      "car": "BMW i5 M60 xDrive",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-benz-eqe-500-4matic-2024",
+      "car": "Mercedes-Benz EQE 500 4MATIC",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "porsche-taycan-4s-2024",
+      "car": "Porsche Taycan 4S",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "lucid-air-grand-touring-2024",
+      "car": "Lucid Air Grand Touring",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "genesis-electrified-g80-2024",
+      "car": "Genesis Electrified G80",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "toyota-camry-hybrid-2025",
+      "car": "Toyota Camry Hybrid",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-330e-touring-2024",
+      "car": "BMW 330e Touring",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "bmw-m340i-xdrive-touring-2024",
+      "car": "BMW M340i xDrive Touring",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-a4-avant-45-tfsi-2024",
+      "car": "Audi A4 Avant 45 TFSI",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "audi-a6-avant-e-tron-2025",
+      "car": "Audi A6 Avant e-tron",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-benz-c-300-e-t-modell-2024",
+      "car": "Mercedes-Benz C 300 e T-Modell",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-benz-cla-250-shooting-brake-2024",
+      "car": "Mercedes-Benz CLA 250 Shooting Brake",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "skoda-octavia-rs-combi-2024",
+      "car": "Skoda Octavia RS Combi",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "volkswagen-golf-variant-r-2024",
+      "car": "Volkswagen Golf Variant R",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "peugeot-508-sw-pse-2024",
+      "car": "Peugeot 508 SW PSE",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "subaru-outback-2-5i-2024",
+      "car": "Subaru Outback 2.5i",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "volkswagen-id-7-gtx-2024",
+      "car": "Volkswagen ID.7 GTX",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "volkswagen-id-buzz-pro-2024",
+      "car": "Volkswagen ID. Buzz Pro",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "renault-scenic-e-tech-2024",
+      "car": "Renault Scenic E-Tech",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "peugeot-e-3008-2024",
+      "car": "Peugeot e-3008",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "nissan-ariya-e-4orce-2024",
+      "car": "Nissan Ariya e-4ORCE",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ford-explorer-electric-awd-2024",
+      "car": "Ford Explorer Electric AWD",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "byd-seal-excellence-awd-2024",
+      "car": "BYD Seal Excellence AWD",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "byd-seal-u-dm-i-2024",
+      "car": "BYD Seal U DM-i",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mg-mg4-xpower-2024",
+      "car": "MG MG4 XPower",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "cupra-born-vz-2024",
+      "car": "Cupra Born VZ",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "smart-1-brabus-2024",
+      "car": "Smart #1 Brabus",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "smart-3-brabus-2024",
+      "car": "Smart #3 Brabus",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mini-cooper-se-2024",
+      "car": "MINI Cooper SE",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "honda-e-ny1-2024",
+      "car": "Honda e:Ny1",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "opel-astra-electric-2024",
+      "car": "Opel Astra Electric",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "abarth-500e-turismo-2024",
+      "car": "Abarth 500e Turismo",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "rolls-royce-spectre-2024",
+      "car": "Rolls-Royce Spectre",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "maserati-granturismo-folgore-2024",
+      "car": "Maserati GranTurismo Folgore",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "chevrolet-silverado-ev-rst-2024",
+      "car": "Chevrolet Silverado EV RST",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ford-f-150-lightning-platinum-2024",
+      "car": "Ford F-150 Lightning Platinum",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-benz-eqv-300-2024",
+      "car": "Mercedes-Benz EQV 300",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mercedes-benz-sprinter-tourer-319-cdi-2024",
+      "car": "Mercedes-Benz Sprinter Tourer 319 CDI",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ford-tourneo-custom-phev-2024",
+      "car": "Ford Tourneo Custom PHEV",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "renault-espace-e-tech-2024",
+      "car": "Renault Espace E-Tech",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "dacia-jogger-hybrid-140-2024",
+      "car": "Dacia Jogger Hybrid 140",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "hyundai-staria-2-2-crdi-2024",
+      "car": "Hyundai Staria 2.2 CRDi",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "kia-carnival-sx-prestige-2024",
+      "car": "Kia Carnival SX Prestige",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "toyota-proace-verso-2024",
+      "car": "Toyota Proace Verso",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "ford-ranger-raptor-2024",
+      "car": "Ford Ranger Raptor",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "chevrolet-colorado-zr2-2024",
+      "car": "Chevrolet Colorado ZR2",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "gmc-canyon-at4x-2024",
+      "car": "GMC Canyon AT4X",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "toyota-tacoma-trd-pro-2024",
+      "car": "Toyota Tacoma TRD Pro",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "nissan-frontier-pro-4x-2024",
+      "car": "Nissan Frontier Pro-4X",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "jeep-gladiator-rubicon-2024",
+      "car": "Jeep Gladiator Rubicon",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "isuzu-d-max-v-cross-2024",
+      "car": "Isuzu D-Max V-Cross",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mitsubishi-triton-athlete-2024",
+      "car": "Mitsubishi Triton Athlete",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "mazda-bt-50-thunder-2024",
+      "car": "Mazda BT-50 Thunder",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "tesla-cybertruck-cyberbeast-2024",
+      "car": "Tesla Cybertruck Cyberbeast",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "gmc-hummer-ev-pickup-2024",
+      "car": "GMC Hummer EV Pickup",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    },
+    {
+      "id": "chevrolet-silverado-1500-zr2-2024",
+      "car": "Chevrolet Silverado 1500 ZR2",
+      "credit": "AutoMatch generated local asset",
+      "title": "",
+      "license": "Project generated asset",
+      "licenseUrl": "",
+      "sourceUrl": "",
+      "type": "generated"
+    }
+  ]
+}

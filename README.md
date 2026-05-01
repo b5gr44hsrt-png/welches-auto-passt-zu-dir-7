@@ -1,80 +1,52 @@
-# AutoMatch – Tinder für Autos
+# AutoMatch - Tinder fuer Autos
 
-Ein „Tinder für Autos": Vergleiche zwei Autos, wähle deinen Favoriten, und das System lernt deine Vorlieben kennen und empfiehlt dir personalisierte Autos.
+Vergleiche zwei Autos, waehle deinen Favoriten, und das System lernt daraus dein persoenliches Auto-Profil.
 
 ## Features
 
-- **40 Autos** mit präzisen Spezifikationen
-- **ELO-Algorithmus** lernt deine Vorlieben nach jedem Vergleich
-- **Gefilterte Commons-Fotos** mit lokaler Wagen-Grafik als Fallback
-- **Intelligente Empfehlungen** basierend auf Kategorie, PS und Preis
-- **Filter** nach Karosserieform, Leistung und Preis
-- **Tastatursteuerung**: ← → Pfeiltasten zum Wählen
-- **Responsive Design** für Desktop und Mobile
-- **Offline-fähig** mit lokalen Wagenbildern als Fallback
-- **localStorage** speichert Präferenzen dauerhaft
+- **200 Autos** mit kuratierten Daten und Kategorien
+- **ELO-Algorithmus** fuer persoenliche Empfehlungen
+- **Lokale Bildassets** statt langsamer Runtime-Bildsuche
+- **Responsive Images** mit `src`, `srcset`, festen Dimensionen und Lazy Loading
+- **SVG-Fallback** fuer fehlende Fahrzeugfotos
+- **Persistentes Profil ohne Login** per `localStorage` im jeweiligen Browser
+- **Sicherheitsheader** fuer Vercel ueber `vercel.json`
 
 ## Seiten
 
 | Datei | Beschreibung |
-|-------|-------------|
-| `index.html` | Startseite mit Filteroptionen |
-| `compare.html` | Vergleichsseite (Kernfeature) |
-| `profile.html` | Ergebnisse & Empfehlungen |
+| --- | --- |
+| `index.html` | Startseite mit Filtern und gespeicherten Fortschrittshinweisen |
+| `compare.html` | Vergleichsseite |
+| `profile.html` | Profil, Statistiken und Empfehlungen |
+| `image-credits.html` | Bildnachweise |
 
-## Dateistruktur
+## Bilder
 
-```
-CAR Website/
-├── index.html          Startseite mit Filtern
-├── compare.html        Vergleichsseite
-├── profile.html        Profil & Empfehlungen
-├── css/
-│   └── style.css       Alle Styles (Design-System)
-├── js/
-│   ├── cars.js         Auto-Datenbank (40 Autos)
-│   ├── engine.js       ELO-Präferenzalgorithmus
-│   └── app.js          Seitencontroller
-└── README.md
+Die Website fuehrt zur Laufzeit keine Wikimedia-/Wikipedia-Bildsuche mehr aus. Fahrzeugbilder werden lokal aus `assets/cars/` geladen. Das Vorbereitungstool kann offline fuer den Build echte Commons-Kandidaten pruefen und als lokale WebP-Dateien speichern:
+
+```bash
+node tools/prepare-car-images.mjs
+node tools/generate-local-car-svgs.mjs
 ```
 
-## Algorithmus
+Falls keine echte Datei vorbereitet ist, nutzt die Website ein lokales SVG-Asset. `generate-local-car-svgs.mjs` haelt `js/cars.js` auf die vorhandenen lokalen Assets synchron. Credits stehen in `assets/cars/credits.json` und werden auf `image-credits.html` angezeigt.
 
-Der ELO-Algorithmus berechnet nach jedem Vergleich:
+## Profil-Speicherung
 
-1. **ELO-Rating** pro Auto (Start: 1000) – wird nach jedem Gewinn/Verlust angepasst
-2. **Kategorien-Tracking** – welche Karosserieformen werden bevorzugt?
-3. **PS-Durchschnitt** – gleitender Mittelwert der bevorzugten Leistung (α=0,3)
-4. **Preis-Durchschnitt** – gleitender Mittelwert des bevorzugten Preises (α=0,3)
+Jeder Browser sieht sein eigenes Profil. Ohne Login wird nichts zwischen verschiedenen Geraeten oder Browsern synchronisiert. Wer im selben Browser zurueckkommt, sieht seinen gespeicherten Stand automatisch wieder, solange `localStorage` nicht geloescht wurde und kein privater Modus verwendet wird.
 
-**Match-Score** (0–99%):
-- Kategorie-Übereinstimmung: 0–40 Punkte
-- PS-Nähe: 0–30 Punkte
-- Preis-Nähe: 0–30 Punkte
-- ELO-Bonus: ±10 Punkte
+## Validierung
 
-## Technologien
+Wichtige Checks:
 
-- Reines **Vanilla JS** – keine Frameworks
-- **CSS Custom Properties** für das Design-System
-- **Wikimedia Commons + lokaler SVG-Renderer** mit Filter gegen Logos, Menschen und Gebäude
-- **localStorage** für persistente Datenspeicherung
-- **Google Fonts** (Inter)
+- `CARS.length === 200`
+- eindeutige IDs
+- alle Pflichtfelder vorhanden
+- Kategorien nur aus dem erlaubten Set
+- sichtbare Bilder laden lokal oder fallen lokal zurueck
+- keine Runtime-Requests an Commons/Wikipedia
 
 ## Deployment
 
-Das Projekt kann direkt auf **GitHub Pages** deployed werden – keine Build-Schritte erforderlich.
-
-## Auto-Kategorien
-
-| Kategorie | Deutsch |
-|-----------|---------|
-| coupe | Coupé |
-| cabrio | Cabrio |
-| suv | SUV |
-| sportwagen | Sportwagen |
-| limousine | Limousine |
-| kombi | Kombi |
-| elektro | Elektro |
-| van | Van |
-| pickup | Pickup |
+Das Projekt ist statisch und kann auf Vercel oder GitHub Pages deployed werden. Fuer Vercel sind Clean URLs, Routen und Sicherheitsheader in `vercel.json` definiert.

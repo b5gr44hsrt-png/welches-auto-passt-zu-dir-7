@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bildnachweise für die AutoMatch Fahrzeugbilder.">
+  <title>AutoMatch - Bildnachweise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="credits">
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark">A</div>
+      <div>
+        <div class="nav-logo-text">AutoMatch</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="nav-link">Filter</a>
+      <a href="compare.html" class="nav-link">Vergleichen</a>
+      <a href="profile.html" class="nav-link">Mein Profil</a>
+    </div>
+  </nav>
+
+  <main class="credits-main">
+    <section class="profile-hero">
+      <h1>Bildnachweise</h1>
+      <p class="text-muted">Die Website lädt die Fahrzeugbilder lokal aus `assets/cars/`. Diese Seite listet die Credits der vorbereiteten Bilder.</p>
+    </section>
+
+    <div class="credits-panel">
+      <div id="credits-status" class="text-muted">Lade Bildnachweise...</div>
+      <div class="credits-table-wrap" hidden>
+        <table class="credits-table">
+          <thead>
+            <tr>
+              <th>Auto</th>
+              <th>Quelle</th>
+              <th>Lizenz</th>
+            </tr>
+          </thead>
+          <tbody id="credits-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (async function() {
+      const status = document.getElementById('credits-status');
+      const body = document.getElementById('credits-body');
+      const wrap = document.querySelector('.credits-table-wrap');
+
+      function text(value) {
+        return String(value || '').replace(/[&<>"']/g, char => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        }[char]));
+      }
+
+      function link(url, label) {
+        if (!url) return text(label || '-');
+        return `<a href="${text(url)}" target="_blank" rel="noopener noreferrer">${text(label || url)}</a>`;
+      }
+
+      try {
+        const response = await fetch('assets/cars/credits.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('credits.json fehlt');
+        const data = await response.json();
+        const credits = data.credits || [];
+
+        body.innerHTML = credits.map(item => `
+          <tr>
+            <td>${text(item.car || item.id)}</td>
+            <td>${link(item.sourceUrl, item.type === 'commons' ? (item.credit || item.title || 'Wikimedia Commons') : (item.credit || 'AutoMatch'))}</td>
+            <td>${link(item.licenseUrl, item.license || '-')}</td>
+          </tr>
+        `).join('');
+
+        status.textContent = `${credits.length.toLocaleString('de-DE')} Bildnachweise geladen.`;
+        wrap.hidden = false;
+      } catch (error) {
+        status.textContent = 'Noch keine Credits-Datei gefunden. Führe `node tools/prepare-car-images.mjs` aus, um sie zu erzeugen.';
+      }
+    })();
+  </script>
+</body>
+</html>

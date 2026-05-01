@@ -1,11 +1,18 @@
 // AutoMatch - Preference Engine (ELO-based)
 
-const STORAGE_KEY = 'carProfileV1';
+const STORAGE_KEY = 'carProfileV2';
+const LEGACY_STORAGE_KEYS = ['carProfileV1'];
 const DEFAULT_K = 32;
 
 class PreferenceEngine {
   constructor() {
-    this.profile = {
+    this.profile = this.createEmptyProfile();
+    this.load();
+  }
+
+  createEmptyProfile() {
+    return {
+      schemaVersion: 2,
       elo: {},
       categories: {},
       preferredHP: null,
@@ -18,24 +25,24 @@ class PreferenceEngine {
         minPrice: 0,
         maxPrice: 5000000,
       },
-      recentPairs: [], // track recently shown car IDs to avoid repetition
+      recentPairs: [],
+      updatedAt: null,
     };
-    this.load();
   }
 
   recordChoice(winnerId, loserId) {
-    // ELO update
     const wElo = this.profile.elo[winnerId] || 1000;
     const lElo = this.profile.elo[loserId] || 1000;
     const expected = 1 / (1 + Math.pow(10, (lElo - wElo) / 400));
     this.profile.elo[winnerId] = Math.round(wElo + DEFAULT_K * (1 - expected));
-    this.profile.elo[loserId]  = Math.round(lElo  + DEFAULT_K * (0 - (1 - expected)));
+    this.profile.elo[loserId] = Math.round(lElo + DEFAULT_K * (0 - (1 - expected)));
 
-    const winner = CARS.find(c => c.id === winnerId);
+    const winner = CARS.find(car => car.id === winnerId);
     if (winner) {
-      winner.categories.forEach(cat => {
-        this.profile.categories[cat] = (this.profile.categories[cat] || 0) + 1;
+      winner.categories.forEach(category => {
+        this.profile.categories[category] = (this.profile.categories[category] || 0) + 1;
       });
+
       const alpha = 0.3;
       this.profile.preferredHP = this.profile.preferredHP === null
         ? winner.hp
@@ -54,23 +61,19 @@ class PreferenceEngine {
 
     let score = 0;
 
-    // Category preference (0–40 pts)
-    const catValues = Object.values(this.profile.categories);
-    const maxCat = catValues.length > 0 ? Math.max(1, ...catValues) : 1;
-    const carCat = car.categories.reduce((s, c) => s + (this.profile.categories[c] || 0), 0);
-    score += (carCat / maxCat) * 40;
+    const categoryValues = Object.values(this.profile.categories);
+    const maxCategory = categoryValues.length > 0 ? Math.max(1, ...categoryValues) : 1;
+    const categoryScore = car.categories.reduce((sum, category) => sum + (this.profile.categories[category] || 0), 0);
+    score += (categoryScore / maxCategory) * 40;
 
-    // HP preference (0–30 pts)
     if (this.profile.preferredHP !== null) {
       score += Math.max(0, 1 - Math.abs(car.hp - this.profile.preferredHP) / 500) * 30;
     }
 
-    // Price preference (0–30 pts)
     if (this.profile.preferredPrice !== null) {
       score += Math.max(0, 1 - Math.abs(car.price - this.profile.preferredPrice) / 200000) * 30;
     }
 
-    // ELO bonus (±10 pts)
     const elo = this.profile.elo[car.id];
     if (elo !== undefined) {
       score += (elo - 1000) / 100;
@@ -87,11 +90,11 @@ class PreferenceEngine {
   }
 
   getFilteredCars() {
-    const f = this.profile.filters;
+    const filters = this.profile.filters;
     return CARS.filter(car => {
-      if (f.categories.length > 0 && !car.categories.some(c => f.categories.includes(c))) return false;
-      if (car.hp < f.minHP || car.hp > f.maxHP) return false;
-      if (car.price < f.minPrice || car.price > f.maxPrice) return false;
+      if (filters.categories.length > 0 && !car.categories.some(category => filters.categories.includes(category))) return false;
+      if (car.hp < filters.minHP || car.hp > filters.maxHP) return false;
+      if (car.price < filters.minPrice || car.price > filters.maxPrice) return false;
       return true;
     });
   }
@@ -99,19 +102,16 @@ class PreferenceEngine {
   getRandomPair() {
     const pool = this.getFilteredCars();
     if (pool.length < 2) {
-      // fallback: return first 2 from full list
       return [CARS[0], CARS[1]];
     }
 
-    // Try to avoid recently shown cars
     const recent = this.profile.recentPairs || [];
-    let candidates = pool.filter(c => !recent.includes(c.id));
+    let candidates = pool.filter(car => !recent.includes(car.id));
     if (candidates.length < 2) {
-      candidates = pool; // reset if too few
+      candidates = pool;
       this.profile.recentPairs = [];
     }
 
-    // Shuffle with slight preference for less-compared cars
     const scored = candidates.map(car => {
       const hasElo = this.profile.elo[car.id] !== undefined;
       return { car, weight: hasElo ? Math.random() * 0.6 : Math.random() };
@@ -119,11 +119,9 @@ class PreferenceEngine {
     scored.sort((a, b) => b.weight - a.weight);
 
     const carA = scored[0].car;
-    // Pick second from different candidates
-    const remaining = scored.filter(s => s.car.id !== carA.id);
+    const remaining = scored.filter(item => item.car.id !== carA.id);
     const carB = remaining[Math.floor(Math.random() * Math.min(5, remaining.length))].car;
 
-    // Track recent
     this.profile.recentPairs = [...recent.slice(-8), carA.id, carB.id];
     this.save();
 
@@ -136,15 +134,16 @@ class PreferenceEngine {
   }
 
   getStats() {
-    const cats = this.profile.categories;
-    const topCat = Object.entries(cats)
+    const topCategories = Object.entries(this.profile.categories)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 3);
+
     return {
       totalComparisons: this.profile.totalComparisons,
-      topCategories: topCat,
+      topCategories,
       preferredHP: this.profile.preferredHP,
       preferredPrice: this.profile.preferredPrice,
+      updatedAt: this.profile.updatedAt,
     };
   }
 
@@ -154,209 +153,51 @@ class PreferenceEngine {
 
   save() {
     try {
+      this.profile.schemaVersion = 2;
+      this.profile.updatedAt = new Date().toISOString();
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.profile));
-    } catch (e) {
-      console.warn('Could not save to localStorage:', e);
+    } catch (error) {
+      console.warn('Could not save to localStorage:', error);
     }
   }
 
   load() {
     try {
-      const s = localStorage.getItem(STORAGE_KEY);
-      if (s) {
-        const parsed = JSON.parse(s);
-        this.profile = {
-          ...this.profile,
-          ...parsed,
-          filters: { ...this.profile.filters, ...(parsed.filters || {}) },
-        };
-      }
-    } catch (e) {
-      console.warn('Could not load from localStorage:', e);
+      const stored = localStorage.getItem(STORAGE_KEY) || LEGACY_STORAGE_KEYS.map(key => localStorage.getItem(key)).find(Boolean);
+      if (!stored) return;
+
+      const parsed = JSON.parse(stored);
+      const base = this.createEmptyProfile();
+      this.profile = {
+        ...base,
+        ...parsed,
+        schemaVersion: 2,
+        filters: { ...base.filters, ...(parsed.filters || {}) },
+        recentPairs: Array.isArray(parsed.recentPairs) ? parsed.recentPairs : [],
+        updatedAt: parsed.updatedAt || null,
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.profile));
+    } catch (error) {
+      console.warn('Could not load from localStorage:', error);
     }
   }
 
   reset() {
     try {
       localStorage.removeItem(STORAGE_KEY);
-    } catch (e) {}
+      LEGACY_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
+    } catch (error) {
+      console.warn('Could not reset localStorage:', error);
+    }
     location.href = 'index.html';
   }
 }
 
-// Singleton
 const engine = new PreferenceEngine();
 
-// Car image loader: show a local car illustration first, then upgrade to a
-// vetted Wikimedia Commons photo only when the file metadata looks car-specific.
 const fallbackImgCache = {};
-const photoImgCache = {};
-const COMMONS_API_URL = 'https://commons.wikimedia.org/w/api.php';
-const IMAGE_FETCH_TIMEOUT_MS = 3500;
-const BLOCKED_IMAGE_TERMS = [
-  'logo', 'emblem', 'badge', 'icon', 'symbol', 'wordmark', 'insignia',
-  'flag', 'map', 'diagram', 'chart', 'drawing', 'render', 'transparent',
-  'poster', 'advert', 'brochure', 'sign', 'billboard', 'license',
-  'interior', 'dashboard', 'steering', 'engine', 'motor', 'wheel', 'rim',
-  'headlight', 'taillight', 'museum', 'factory', 'plant', 'building',
-  'headquarters', 'dealership', 'showroom', 'garage', 'people', 'person',
-  'man', 'woman', 'driver', 'portrait', 'team', 'owner',
-];
 
-function normalizeSearchText(value) {
-  return String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-}
-
-function stripHtml(value) {
-  return String(value || '').replace(/<[^>]*>/g, ' ');
-}
-
-function getSearchTokens(value) {
-  return normalizeSearchText(value)
-    .replace(/[^a-z0-9]+/g, ' ')
-    .split(/\s+/)
-    .filter(token => token.length > 1);
-}
-
-function getCarIdentityTokens(car) {
-  const weakTokens = new Set([
-    'competition', 'performance', 'turbo', 'biturbo', 'super', 'sport',
-    'coupe', 'cabrio', 'cabriolet', 'sedan', 'avant', 'estate', 'touring',
-    'spyder', 'spider', 'roadster', 'class', 'series', 'model',
-  ]);
-
-  const brandTokens = getSearchTokens(car.brand);
-  const modelTokens = getSearchTokens(car.model)
-    .filter(token => !weakTokens.has(token));
-
-  return {
-    brandTokens,
-    modelTokens: modelTokens.length > 0 ? modelTokens : getSearchTokens(car.model),
-  };
-}
-
-function getCommonsSearchTerms(car) {
-  const compactModel = car.model
-    .replace(/\b(competition|performance|turbo|biturbo|super|sport)\b/ig, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  return [
-    `${car.brand} ${car.model} car`,
-    car.wikiSearch ? `${car.wikiSearch} car` : null,
-    compactModel && compactModel !== car.model ? `${car.brand} ${compactModel} car` : null,
-  ].filter(Boolean);
-}
-
-function buildCommonsSearchUrl(term) {
-  const params = new URLSearchParams({
-    action: 'query',
-    format: 'json',
-    origin: '*',
-    generator: 'search',
-    gsrnamespace: '6',
-    gsrsearch: `${term} -logo -emblem -badge -symbol -icon`,
-    gsrlimit: '12',
-    prop: 'imageinfo',
-    iiprop: 'url|mime|size|extmetadata',
-    iiurlwidth: '900',
-  });
-
-  return `${COMMONS_API_URL}?${params.toString()}`;
-}
-
-async function fetchJsonWithTimeout(url, timeoutMs = IMAGE_FETCH_TIMEOUT_MS) {
-  if (typeof AbortController === 'undefined') {
-    return fetch(url);
-  }
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-
-  try {
-    return await fetch(url, { signal: controller.signal });
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-function getCommonsCandidates(data) {
-  const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
-  return pages
-    .map(page => {
-      const info = page.imageinfo && page.imageinfo[0];
-      if (!info) return null;
-
-      const meta = info.extmetadata || {};
-      const description = stripHtml(meta.ImageDescription && meta.ImageDescription.value);
-      const objectName = stripHtml(meta.ObjectName && meta.ObjectName.value);
-      const text = `${page.title || ''} ${objectName} ${description}`;
-
-      return {
-        url: info.thumburl || info.url,
-        mime: info.mime || '',
-        width: info.thumbwidth || info.width || 0,
-        height: info.thumbheight || info.height || 0,
-        text,
-      };
-    })
-    .filter(Boolean);
-}
-
-function scoreCommonsCandidate(candidate, car) {
-  if (!candidate.url) return null;
-  if (!/^image\/(jpeg|png|webp)$/i.test(candidate.mime)) return null;
-  if (candidate.width < 360 || candidate.height < 220) return null;
-
-  const text = normalizeSearchText(candidate.text);
-  if (BLOCKED_IMAGE_TERMS.some(term => new RegExp(`\\b${term}\\b`).test(text))) {
-    return null;
-  }
-
-  const { brandTokens, modelTokens } = getCarIdentityTokens(car);
-  const brandHits = brandTokens.filter(token => text.includes(token)).length;
-  const modelHits = modelTokens.filter(token => text.includes(token)).length;
-
-  if (brandHits === 0 || modelHits === 0) return null;
-
-  const vehicleWords = ['car', 'auto', 'automobile', 'vehicle', 'coupe', 'suv', 'sedan', 'cabrio', 'roadster', 'touring'];
-  const vehicleHits = vehicleWords.filter(word => new RegExp(`\\b${word}\\b`).test(text)).length;
-
-  return {
-    url: candidate.url,
-    score: brandHits * 4 + modelHits * 3 + vehicleHits + Math.min(candidate.width / 300, 4),
-  };
-}
-
-async function getCommonsCarPhotoUrl(car) {
-  if (photoImgCache[car.id] !== undefined) return photoImgCache[car.id];
-
-  let best = null;
-  for (const term of getCommonsSearchTerms(car)) {
-    try {
-      const res = await fetchJsonWithTimeout(buildCommonsSearchUrl(term));
-      if (!res.ok) continue;
-
-      const data = await res.json();
-      const candidates = getCommonsCandidates(data)
-        .map(candidate => scoreCommonsCandidate(candidate, car))
-        .filter(Boolean)
-        .sort((a, b) => b.score - a.score);
-
-      if (candidates[0] && (!best || candidates[0].score > best.score)) {
-        best = candidates[0];
-      }
-    } catch (e) {
-      // Keep the local car illustration if Commons is unavailable.
-    }
-  }
-
-  photoImgCache[car.id] = best ? best.url : null;
-  return photoImgCache[car.id];
-}
 function escapeSvgText(value) {
   return String(value).replace(/[&<>"']/g, char => ({
     '&': '&amp;',
@@ -388,7 +229,7 @@ function createCarFallbackImage(car) {
   const hp = escapeSvgText(formatHP(car.hp));
 
   const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="900" height="560">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
       <defs>
         <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stop-color="${dark}"/>
@@ -400,21 +241,21 @@ function createCarFallbackImage(car) {
           <stop offset="1" stop-color="${light}" stop-opacity=".1"/>
         </linearGradient>
       </defs>
-      <rect width="900" height="560" fill="url(#bg)"/>
-      <circle cx="730" cy="80" r="180" fill="${light}" opacity=".08"/>
-      <circle cx="120" cy="470" r="210" fill="${light}" opacity=".07"/>
-      <path d="M135 375 C220 300 270 263 365 250 L535 250 C618 254 681 299 760 374 Z" fill="${light}" opacity=".92"/>
-      <path d="M291 254 C326 199 377 174 455 174 C532 174 590 199 632 254 Z" fill="${light}" opacity=".72"/>
-      <path d="M330 257 C357 218 394 202 454 202 L500 202 C540 204 574 222 603 257 Z" fill="${dark}" opacity=".68"/>
-      <circle cx="294" cy="378" r="54" fill="${dark}"/>
-      <circle cx="294" cy="378" r="24" fill="${light}" opacity=".88"/>
-      <circle cx="646" cy="378" r="54" fill="${dark}"/>
-      <circle cx="646" cy="378" r="24" fill="${light}" opacity=".88"/>
-      <rect x="150" y="430" width="600" height="14" rx="7" fill="url(#floor)"/>
-      <text x="56" y="74" fill="${light}" opacity=".72" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="3">${category}</text>
-      <text x="56" y="128" fill="${light}" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900">${brand}</text>
-      <text x="56" y="178" fill="${light}" opacity=".82" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700">${model}</text>
-      <text x="844" y="506" fill="${light}" opacity=".72" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">${hp}</text>
+      <rect width="960" height="600" fill="url(#bg)"/>
+      <circle cx="785" cy="95" r="195" fill="${light}" opacity=".08"/>
+      <circle cx="140" cy="505" r="230" fill="${light}" opacity=".07"/>
+      <path d="M150 404 C243 320 302 282 401 270 L579 270 C666 273 734 323 815 404 Z" fill="${light}" opacity=".92"/>
+      <path d="M314 274 C354 212 410 188 490 188 C574 188 636 216 681 274 Z" fill="${light}" opacity=".72"/>
+      <path d="M353 277 C382 234 423 217 489 217 L540 217 C583 219 622 238 653 277 Z" fill="${dark}" opacity=".68"/>
+      <circle cx="318" cy="407" r="58" fill="${dark}"/>
+      <circle cx="318" cy="407" r="26" fill="${light}" opacity=".88"/>
+      <circle cx="688" cy="407" r="58" fill="${dark}"/>
+      <circle cx="688" cy="407" r="26" fill="${light}" opacity=".88"/>
+      <rect x="160" y="465" width="640" height="15" rx="8" fill="url(#floor)"/>
+      <text x="58" y="77" fill="${light}" opacity=".78" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="3">${category}</text>
+      <text x="58" y="135" fill="${light}" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="900">${brand}</text>
+      <text x="58" y="188" fill="${light}" opacity=".82" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="700">${model}</text>
+      <text x="900" y="542" fill="${light}" opacity=".75" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="800">${hp}</text>
     </svg>
   `;
 
@@ -429,29 +270,47 @@ function getCarFallbackImageUrl(car) {
   return fallbackImgCache[car.id];
 }
 
-async function getCarImageUrl(car) {
-  return await getCommonsCarPhotoUrl(car) || getCarFallbackImageUrl(car);
+function getCarImageMeta(car, loading = 'lazy') {
+  const image = car.image || {};
+  const fallbackSrc = getCarFallbackImageUrl(car);
+
+  return {
+    src: image.src || fallbackSrc,
+    srcset: image.srcset || '',
+    sizes: image.sizes || '(max-width: 768px) 100vw, 440px',
+    width: image.width || 960,
+    height: image.height || 600,
+    alt: image.alt || `${car.brand} ${car.model}`,
+    credit: image.credit || '',
+    licenseUrl: image.licenseUrl || '',
+    sourceUrl: image.sourceUrl || '',
+    fallbackSrc,
+    loading,
+  };
 }
 
-// ─── Formatting Helpers ───────────────────────────────────────────────────────
+function getCarImageUrl(car) {
+  return getCarImageMeta(car).src;
+}
+
 function formatPrice(price) {
-  return '€ ' + price.toLocaleString('de-DE');
+  return '€ ' + price.toLocaleString('de-DE');
 }
 
 function formatHP(hp) {
-  return hp.toLocaleString('de-DE') + ' PS';
+  return hp.toLocaleString('de-DE') + ' PS';
 }
 
-function formatAcceleration(acc) {
-  return acc.toString().replace('.', ',') + 's';
+function formatAcceleration(acceleration) {
+  return acceleration.toString().replace('.', ',') + 's';
 }
 
 function formatTopSpeed(speed) {
-  return speed.toLocaleString('de-DE') + ' km/h';
+  return speed.toLocaleString('de-DE') + ' km/h';
 }
 
-function getCategoryLabel(cat) {
-  return CATEGORY_LABELS[cat] || cat;
+function getCategoryLabel(category) {
+  return CATEGORY_LABELS[category] || category;
 }
 
 function getPrimaryCategory(car) {

@@ -1,4 +1,14 @@
 // AutoMatch - App Controller
+function escapeAttribute(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[char]));
+}
+
 // Scripts are at bottom of body — DOM is ready when this runs.
 // ═══════════════════════════════════════════════════════════════════════════════
 // INDEX PAGE
@@ -37,6 +47,7 @@ function initIndex() {
   const countEl = document.getElementById('filter-count');
   const startBtn = document.getElementById('start-btn');
   const resetFiltersBtn = document.getElementById('reset-filters-btn');
+  const resumeStateEl = document.getElementById('resume-state');
 
   // ── Bubble helper ────────────────────────────────────────────────────────────
   function setBubble(bubble, pct, text) {
@@ -162,6 +173,24 @@ function initIndex() {
     const count = engine.getFilteredCount();
     countEl.textContent = count + (count === 1 ? ' Auto entspricht' : ' Autos entsprechen') + ' deinen Filtern';
     startBtn.disabled = count < 2;
+    updateResumeState();
+  }
+
+  function updateResumeState() {
+    if (!resumeStateEl) return;
+
+    const comparisons = engine.profile.totalComparisons;
+    if (comparisons <= 0) {
+      resumeStateEl.hidden = true;
+      resumeStateEl.textContent = '';
+      return;
+    }
+
+    resumeStateEl.hidden = false;
+    resumeStateEl.innerHTML = `
+      <span>Dein Stand ist auf diesem Gerät gespeichert: ${comparisons.toLocaleString('de-DE')} ${comparisons === 1 ? 'Vergleich' : 'Vergleiche'}.</span>
+      <a href="profile.html">Profil ansehen</a>
+    `;
   }
 
   updateCount();
@@ -314,13 +343,23 @@ function buildCarCard(car, side) {
 
   const initial = car.brand.charAt(0).toUpperCase();
   const primaryCat = getPrimaryCategory(car);
+  const image = getCarImageMeta(car, 'eager');
 
   card.innerHTML = `
     <div class="car-image-wrap">
       <div class="car-image-skeleton">
         <span class="car-image-initial">${initial}</span>
       </div>
-      <img class="car-image" alt="${car.brand} ${car.model}" decoding="async">
+      <img class="car-image"
+        src="${escapeAttribute(image.src)}"
+        srcset="${escapeAttribute(image.srcset)}"
+        sizes="${escapeAttribute(image.sizes)}"
+        width="${image.width}"
+        height="${image.height}"
+        alt="${escapeAttribute(image.alt)}"
+        decoding="async"
+        loading="eager"
+        data-fallback-src="${escapeAttribute(image.fallbackSrc)}">
       <div class="car-category-badge">${primaryCat}</div>
     </div>
     <div class="car-info">
@@ -375,60 +414,29 @@ function revealLoadedImage(img, skeleton) {
   }
 }
 
-function showImageUrl(img, skeleton, url) {
-  if (!img || !url) return;
-
-  img.dataset.loaded = 'false';
-  img.dataset.src = url;
-  img.style.display = '';
-  img.onload = () => revealLoadedImage(img, skeleton);
-  img.onerror = () => revealLoadedImage(img, skeleton);
-  img.src = url;
-
-  if (img.complete && img.naturalWidth > 0) {
-    revealLoadedImage(img, skeleton);
-  }
-}
-
-function preloadImage(url, timeoutMs = 5000) {
-  return new Promise((resolve, reject) => {
-    const image = new Image();
-    const timeout = setTimeout(() => {
-      image.onload = null;
-      image.onerror = null;
-      reject(new Error('Image load timeout'));
-    }, timeoutMs);
-
-    image.onload = () => {
-      clearTimeout(timeout);
-      resolve(url);
-    };
-
-    image.onerror = () => {
-      clearTimeout(timeout);
-      reject(new Error('Image failed to load'));
-    };
-
-    image.src = url;
-  });
-}
-
-async function loadCardImage(car, card) {
+function loadCardImage(car, card) {
   const skeleton = card.querySelector('.car-image-skeleton, .rec-image-skeleton');
   const img = card.querySelector('.car-image, .rec-image');
   if (!img) return;
 
-  const fallbackUrl = getCarFallbackImageUrl(car);
-  showImageUrl(img, skeleton, fallbackUrl);
+  const fallbackUrl = img.dataset.fallbackSrc || getCarFallbackImageUrl(car);
+  img.onload = () => revealLoadedImage(img, skeleton);
+  img.onerror = () => {
+    if (img.src !== fallbackUrl) {
+      img.removeAttribute('srcset');
+      img.src = fallbackUrl;
+      return;
+    }
+    revealLoadedImage(img, skeleton);
+  };
 
-  const url = await getCarImageUrl(car);
-  if (!url || url === fallbackUrl || img.dataset.src === url) return;
-
-  try {
-    await preloadImage(url);
-    showImageUrl(img, null, url);
-  } catch (e) {
-    // The local car illustration is already visible.
+  if (img.complete) {
+    if (img.naturalWidth > 0) {
+      revealLoadedImage(img, skeleton);
+    } else {
+      img.removeAttribute('srcset');
+      img.src = fallbackUrl;
+    }
   }
 }
 
@@ -558,6 +566,7 @@ function initProfile() {
   } else {
     recs.forEach(({ car, score }, idx) => {
       const card = document.createElement('div');
+      const image = getCarImageMeta(car, 'lazy');
       card.className = 'rec-card';
       card.style.animationDelay = (idx * 0.06) + 's';
       card.innerHTML = `
@@ -565,7 +574,16 @@ function initProfile() {
           <div class="rec-image-skeleton">
             <span class="rec-image-initial">${car.brand.charAt(0)}</span>
           </div>
-          <img class="rec-image" alt="${car.brand} ${car.model}" decoding="async">
+          <img class="rec-image"
+            src="${escapeAttribute(image.src)}"
+            srcset="${escapeAttribute(image.srcset)}"
+            sizes="${escapeAttribute(image.sizes)}"
+            width="${image.width}"
+            height="${image.height}"
+            alt="${escapeAttribute(image.alt)}"
+            decoding="async"
+            loading="lazy"
+            data-fallback-src="${escapeAttribute(image.fallbackSrc)}">
           <div class="match-badge">${score}%</div>
           <div class="rec-category-badge">${getPrimaryCategory(car)}</div>
         </div>

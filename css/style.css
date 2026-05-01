@@ -456,6 +456,22 @@ a {
   color: var(--black);
 }
 
+.resume-state {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--gray-600);
+  line-height: 1.5;
+}
+
+.resume-state a {
+  display: inline-flex;
+  margin-left: 8px;
+  font-weight: 700;
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .filter-cta {
   display: flex;
   align-items: center;
@@ -815,6 +831,13 @@ a {
   color: var(--gray-600);
 }
 
+.profile-save-note {
+  margin-top: 12px;
+  max-width: 720px;
+  font-size: 14px !important;
+  line-height: 1.6;
+}
+
 /* Stats row */
 .stats-row {
   display: grid;
@@ -1066,6 +1089,57 @@ a {
   border-top: 1px solid var(--gray-200);
 }
 
+.credits-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+}
+
+.credits-panel {
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--white);
+}
+
+.credits-panel > .text-muted {
+  padding: 20px 24px;
+}
+
+.credits-table-wrap {
+  overflow-x: auto;
+}
+
+.credits-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.credits-table th,
+.credits-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-top: 1px solid var(--gray-200);
+  vertical-align: top;
+}
+
+.credits-table th {
+  background: var(--gray-50);
+  color: var(--gray-600);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.credits-table a {
+  color: var(--black);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* ═══════════════════════════════════════════════════════════════════════════
    RESPONSIVE
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -1083,6 +1157,15 @@ a {
 @media (max-width: 768px) {
   .nav {
     padding: 0 16px;
+  }
+
+  .nav-actions {
+    gap: 4px;
+  }
+
+  .nav-link {
+    padding: 8px 10px;
+    font-size: 13px;
   }
 
   .index-hero {
@@ -1144,6 +1227,10 @@ a {
   }
 
   .profile-main {
+    padding: 32px 16px 60px;
+  }
+
+  .credits-main {
     padding: 32px 16px 60px;
   }
 
