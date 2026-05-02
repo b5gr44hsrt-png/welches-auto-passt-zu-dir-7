@@ -45,6 +45,7 @@ function parseArgs(argv) {
     start: 0,
     fallbackOnly: false,
     skipExisting: false,
+    carId: null,
   };
 
   for (let i = 0; i < argv.length; i++) {
@@ -53,6 +54,7 @@ function parseArgs(argv) {
     if (arg === '--skip-existing') args.skipExisting = true;
     if (arg === '--limit') args.limit = Number(argv[++i] || Infinity);
     if (arg === '--start') args.start = Number(argv[++i] || 0);
+    if (arg === '--car-id') args.carId = argv[++i] || null;
   }
 
   return args;
@@ -517,12 +519,70 @@ async function hasExistingAssets(car) {
   return VARIANTS.every(variant => fsSync.existsSync(path.join(ASSET_DIR, `${car.id}-${variant.suffix}.webp`)));
 }
 
+async function patchCarsJs(cars) {
+  let creditMap = new Map();
+  try {
+    const data = JSON.parse(await fs.readFile(CREDITS_PATH, 'utf8'));
+    creditMap = new Map((data.credits || []).map(c => [c.id, c]));
+  } catch { /* no credits file yet, use defaults */ }
+
+  const updatedCars = cars.map(car => {
+    if (car.image?.src?.includes('.webp')) return car;
+
+    const hasWebp = VARIANTS.every(v =>
+      fsSync.existsSync(path.join(ASSET_DIR, `${car.id}-${v.suffix}.webp`))
+    );
+    if (!hasWebp) return car;
+
+    const credit = creditMap.get(car.id);
+    const isCommons = credit?.type === 'commons';
+
+    return {
+      ...car,
+      image: {
+        src: `assets/cars/${car.id}-960.webp`,
+        srcset: `assets/cars/${car.id}-480.webp 480w, assets/cars/${car.id}-960.webp 960w`,
+        width: 960,
+        height: 600,
+        alt: car.image?.alt || `${car.brand} ${car.model}`,
+        credit: isCommons ? (credit.credit || 'Wikimedia Commons') : 'AutoMatch generated local asset',
+        licenseUrl: isCommons ? (credit.licenseUrl || '') : 'image-credits.html',
+        sourceUrl: isCommons ? (credit.sourceUrl || '') : 'image-credits.html',
+      },
+    };
+  });
+
+  const originalText = await fs.readFile(CARS_PATH, 'utf8');
+  const endMatch = originalText.match(/\];\r?\n/);
+  if (!endMatch) throw new Error('Could not find end of CARS array in cars.js');
+  const footer = originalText.slice(endMatch.index + endMatch[0].length);
+
+  const newText =
+    '// AutoMatch - Car Database\n' +
+    '// 200 cars with full specs and local image metadata\n\n' +
+    `const CARS = ${JSON.stringify(updatedCars, null, 2)};\n` +
+    footer;
+
+  await fs.writeFile(CARS_PATH, newText, 'utf8');
+
+  const patchCount = updatedCars.filter((car, i) => car.image?.src !== cars[i].image?.src).length;
+  console.log(`Patched cars.js: ${patchCount} image reference(s) updated to WebP`);
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const { cars, labels } = loadCars();
   await fs.mkdir(ASSET_DIR, { recursive: true });
 
-  const selected = cars.slice(args.start, args.start + args.limit);
+  let selected = args.carId
+    ? cars.filter(car => car.id === args.carId)
+    : cars.slice(args.start, args.start + args.limit);
+
+  if (args.carId && selected.length === 0) {
+    console.error(`No car found with id: ${args.carId}`);
+    process.exit(1);
+  }
+
   const converter = await createConverter();
   const credits = [];
   let photoCount = 0;
@@ -586,13 +646,27 @@ async function main() {
     await converter.close();
   }
 
+  let existingCredits = [];
+  try {
+    const existing = JSON.parse(await fs.readFile(CREDITS_PATH, 'utf8'));
+    existingCredits = existing.credits || [];
+  } catch { /* no existing credits to preserve */ }
+
+  const processedIds = new Set(credits.map(c => c.id));
+  const mergedCredits = [
+    ...existingCredits.filter(c => !processedIds.has(c.id)),
+    ...credits,
+  ];
+
   await fs.writeFile(CREDITS_PATH, `${JSON.stringify({
     generatedAt: new Date().toISOString(),
     variants: VARIANTS,
-    credits,
+    credits: mergedCredits,
   }, null, 2)}\n`, 'utf8');
 
   console.log(`Done. Commons photos: ${photoCount}, generated fallbacks: ${fallbackCount}`);
+
+  await patchCarsJs(cars);
 }
 
 main().catch(error => {
